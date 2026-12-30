@@ -1,0 +1,8 @@
+numpy>=1.26
+networkx>=3.2
+pytest>=8.0
+# Azure mode (RAG_MODE=azure)
+openai>=1.40
+azure-identity>=1.17
+azure-search-documents>=11.6.0
+azure-ai-evaluation>=1.0.0

@@ -1,0 +1,11 @@
+wrote projects.csv           rows=   16  columns=7
+wrote overrun_history.csv    rows= 3000  columns=10
+wrote intent_questions.csv   rows=  975  columns=3
+
+overrun rate in history: 30.5%
+project_id    project_name therapeutic_area     phase             department cost_centre  annual_budget_musd
+  PRJ-1001   Project Alpha         Oncology  Phase II      Discovery Biology     CC-4795                49.1
+  PRJ-1002    Project Beta      Respiratory   Phase I      Discovery Biology     CC-4726                11.9
+  PRJ-1003   Project Gamma      Respiratory   Phase I Translational Medicine     CC-4784                25.7
+  PRJ-1004   Project Delta         Oncology   Phase I     Regulatory Affairs     CC-4504                17.4
+  PRJ-1005 Project Epsilon      Respiratory Discovery     Regulatory Affairs     CC-4678                 6.9

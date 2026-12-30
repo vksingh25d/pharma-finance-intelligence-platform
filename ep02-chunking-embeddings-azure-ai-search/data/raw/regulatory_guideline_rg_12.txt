@@ -1,0 +1,11 @@
+Contoso Pharma Regulatory Guideline Summary RG-12: Data Integrity for Clinical and Laboratory Records
+
+Principle. All clinical and laboratory records must be attributable, legible, contemporaneous, original and accurate (ALCOA+).
+
+Electronic Records. Systems that hold GxP data must keep audit trails that record who changed a record, when, and why.
+Audit trails must be reviewed periodically and cannot be disabled by end users.
+
+AI-Assisted Summaries. Summaries generated with AI tools are decision-support only. A qualified person must review the
+summary against the source record before it is used in a regulatory submission.
+
+Retention. Clinical trial master file documents are retained for at least 25 years after study completion.

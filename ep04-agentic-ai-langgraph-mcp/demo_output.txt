@@ -1,0 +1,22 @@
+MCP tools: {'rnd': ['search_research', 'get_project'], 'finance': ['budget_vs_actual', 'top_cost_drivers', 'over_budget_projects']}
+
+[INTERRUPT] human approval required: ['Alpha variance 22.6% exceeds policy; explanation required', 'Alpha has spend above $250k; finance approval needed']
+
+TRACE
+   intent -> domains=['rnd', 'finance'] projects=['Alpha']
+   rnd_agent -> 2 docs via MCP contoso-rnd
+   finance_agent -> 1 projects via MCP contoso-finance
+   compliance_agent -> 2 policy notes
+   report_agent -> draft v1
+   critic_agent -> pass
+   human_approval -> approved by finance.controller@contoso
+
+REPORT
+Question: Why is project Alpha over budget and what does the research evidence say?
+- Alpha: actual $5150k vs budget $4200k (+22.6%); top driver CRO services $610k [TX-9001]
+- Evidence [RD-002]: Two additional CRO sites were contracted in Q3 to recover Alpha enrolment, adding imaging and monitoring scope.
+- Evidence [RD-001]: Alpha showed a 31% objective response rate at week 24; enrolment is 18% behind plan due to site activation delays.
+- Compliance: Alpha variance 22.6% exceeds policy; explanation required
+- Compliance: Alpha has spend above $250k; finance approval needed
+
+Approved by: finance.controller@contoso

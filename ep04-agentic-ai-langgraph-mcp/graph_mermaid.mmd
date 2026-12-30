@@ -1,0 +1,29 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	intent_agent(intent_agent)
+	rnd_agent(rnd_agent)
+	finance_agent(finance_agent)
+	compliance_agent(compliance_agent)
+	report_agent(report_agent)
+	critic_agent(critic_agent)
+	human_approval(human_approval)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> intent_agent;
+	compliance_agent --> report_agent;
+	critic_agent -.-> human_approval;
+	critic_agent -.-> report_agent;
+	finance_agent --> compliance_agent;
+	intent_agent -.-> finance_agent;
+	intent_agent -.-> rnd_agent;
+	report_agent --> critic_agent;
+	rnd_agent --> compliance_agent;
+	human_approval --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+

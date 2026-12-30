@@ -1,0 +1,17 @@
+train=2100  validation=450  test=450
+validation ROC-AUC  logistic_regression  0.785
+validation ROC-AUC  random_forest        0.757
+
+selected model: logistic_regression
+test ROC-AUC=0.784  test F1=0.620
+
+              precision    recall  f1-score   support
+
+   on_budget      0.862     0.719     0.784       313
+     overrun      0.534     0.737     0.620       137
+
+    accuracy                          0.724       450
+   macro avg      0.698     0.728     0.702       450
+weighted avg      0.762     0.724     0.734       450
+
+saved model -> models/overrun_risk_model.joblib

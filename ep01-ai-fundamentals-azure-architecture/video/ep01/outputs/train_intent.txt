@@ -1,0 +1,10 @@
+random split      accuracy=1.000  (patterns already seen)
+unseen templates  accuracy=0.480  macro F1=0.487
+
+finance      0.97  What is the budget variance for Project Alpha?
+rd_research  0.97  Summarize the research findings of Project Alpha
+clinical     0.99  How many patients are enrolled in the Phase II oncology study?
+compliance   0.98  Which regulatory guidelines apply to vaccine trials?
+reporting    0.97  Generate a monthly financial report for March
+
+saved model -> models/intent_model.joblib

@@ -1,0 +1,26 @@
+name: pharmafin-ci-cd
+on: { push: { branches: [main] }, pull_request: {} }
+permissions: { id-token: write, contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]" && pytest -q
+      - name: Performance gate (P95 / P99 budgets)
+        run: |
+          python -m pharmafin.perf.benchmark --requests 300 --concurrency 30 --out results
+          python -c "import json,sys; r=json.load(open('results/benchmark.json'))[1]; sys.exit(r['p95']>2.5 or r['p99']>4.0)"
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production   # requires human approval
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2   # OIDC federated credential - no stored secrets
+        with: { client-id: "${{ vars.AZURE_CLIENT_ID }}", tenant-id: "${{ vars.AZURE_TENANT_ID }}", subscription-id: "${{ vars.AZURE_SUBSCRIPTION_ID }}" }
+      - run: az acr build -r ${{ vars.ACR_NAME }} -t pharmafin-api:${{ github.sha }} -f deploy/Dockerfile .
+      - run: az deployment group create -g rg-pharmafin-prod -f deploy/main.bicep -p image=${{ vars.ACR_NAME }}.azurecr.io/pharmafin-api:${{ github.sha }}

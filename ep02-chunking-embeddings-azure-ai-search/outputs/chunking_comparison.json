@@ -1,0 +1,74 @@
+[
+  {
+    "strategy": "Fixed 400 chars",
+    "chunks": 21,
+    "avg_tokens": 90.2,
+    "hit@1": 0.533,
+    "hit@3": 0.8,
+    "mrr@5": 0.644
+  },
+  {
+    "strategy": "Sliding 400/100",
+    "chunks": 26,
+    "avg_tokens": 92.9,
+    "hit@1": 0.6,
+    "hit@3": 0.8,
+    "mrr@5": 0.722
+  },
+  {
+    "strategy": "Token 128/16",
+    "chunks": 20,
+    "avg_tokens": 105.0,
+    "hit@1": 0.6,
+    "hit@3": 0.867,
+    "mrr@5": 0.741
+  },
+  {
+    "strategy": "Sentence 128",
+    "chunks": 15,
+    "avg_tokens": 123.8,
+    "hit@1": 0.467,
+    "hit@3": 0.733,
+    "mrr@5": 0.622
+  },
+  {
+    "strategy": "Recursive 128",
+    "chunks": 21,
+    "avg_tokens": 88.7,
+    "hit@1": 0.667,
+    "hit@3": 0.933,
+    "mrr@5": 0.778
+  },
+  {
+    "strategy": "Semantic",
+    "chunks": 16,
+    "avg_tokens": 116.0,
+    "hit@1": 0.467,
+    "hit@3": 0.933,
+    "mrr@5": 0.667
+  },
+  {
+    "strategy": "Markdown header",
+    "chunks": 28,
+    "avg_tokens": 76.7,
+    "hit@1": 0.733,
+    "hit@3": 0.8,
+    "mrr@5": 0.78
+  },
+  {
+    "strategy": "Structure+context",
+    "chunks": 29,
+    "avg_tokens": 73.4,
+    "hit@1": 0.467,
+    "hit@3": 0.867,
+    "mrr@5": 0.656
+  },
+  {
+    "strategy": "Parent-child",
+    "chunks": 54,
+    "avg_tokens": 43.0,
+    "hit@1": 0.733,
+    "hit@3": 0.933,
+    "mrr@5": 0.822
+  }
+]

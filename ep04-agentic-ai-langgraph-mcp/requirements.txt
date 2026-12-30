@@ -1,0 +1,6 @@
+langgraph==1.3.6
+langchain-core>=1.9
+mcp==2.4.1
+pytest>=8
+# Optional: real Azure OpenAI reasoning in report_agent
+langchain-openai>=1.0

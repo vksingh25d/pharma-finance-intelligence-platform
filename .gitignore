@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.env
+build/
+*.mp4
+
+# Presenter photo used by the video generators (add locally, not committed)
+**/video/assets/avatar_round.png
+**/video/assets/photo.png
+
+# Video render artefacts
+**/video/audio/
+**/video/clips/
+**/video/preview/
+**/video/timeline.json

@@ -1,0 +1,9 @@
+// Model dependency calls: error rate, throttling (429) and token usage per deployment
+dependencies
+| where timestamp > ago(24h) and type has "HTTP" and target has "openai.azure.com"
+| extend deployment = tostring(customDimensions["gen_ai.request.model"]),
+         tokens_in = toint(customDimensions["gen_ai.usage.input_tokens"]),
+         tokens_out = toint(customDimensions["gen_ai.usage.output_tokens"])
+| summarize calls = count(), error_rate = countif(success == false) * 1.0 / count(),
+            throttled = countif(resultCode == "429"), p95_ms = percentile(duration, 95),
+            tokens_in = sum(tokens_in), tokens_out = sum(tokens_out) by deployment

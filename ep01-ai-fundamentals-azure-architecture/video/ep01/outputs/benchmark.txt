@@ -1,0 +1,4 @@
+online inference, 1000 requests, one row each
+  mean=2.55 ms  p50=2.47 ms  p95=2.93 ms  p99=3.00 ms
+batch inference, 1000 rows in one call
+  total=3.2 ms  per row=3.2 microseconds

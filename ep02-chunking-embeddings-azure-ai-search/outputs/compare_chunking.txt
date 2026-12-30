@@ -1,0 +1,10 @@
+strategy             chunks  avg tok   hit@1   hit@3   MRR@5
+Fixed 400 chars          21     90.2    0.53    0.80    0.64
+Sliding 400/100          26     92.9    0.60    0.80    0.72
+Token 128/16             20    105.0    0.60    0.87    0.74
+Sentence 128             15    123.8    0.47    0.73    0.62
+Recursive 128            21     88.7    0.67    0.93    0.78
+Semantic                 16    116.0    0.47    0.93    0.67
+Markdown header          28     76.7    0.73    0.80    0.78
+Structure+context        29     73.4    0.47    0.87    0.66
+Parent-child             54     43.0    0.73    0.93    0.82

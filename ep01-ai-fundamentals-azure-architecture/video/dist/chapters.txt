@@ -1,0 +1,19 @@
+0:00 Welcome
+0:34 Overview and purpose
+2:04 Business use case: Contoso Pharma
+4:49 Fundamentals: AI, ML, deep learning, GenAI
+9:30 Classification and inference
+10:12 Generative AI vocabulary
+11:36 Azure AI architecture
+14:29 Python build: project structure
+15:01 Synthetic data
+15:42 Training and evaluation
+16:58 Intent classifier and an honest evaluation
+17:41 Inference service
+18:45 Generative AI with Azure OpenAI
+19:41 Enterprise scenario: Project Alpha
+20:24 Performance
+21:08 Security
+21:47 Summary
+22:40 Interview questions
+25:31 Like, subscribe and share

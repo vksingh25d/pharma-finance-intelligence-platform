@@ -1,0 +1,9 @@
+$ curl -s localhost:8000/health
+{"status":"ok","version":"0.1.0"}
+
+$ curl -s -X POST localhost:8000/v1/classify/intent -H "Content-Type: application/json" \
+    -d '{"question": "What is the budget variance for Project Alpha?"}'
+{"intent":"finance","confidence":0.9692}
+
+$ curl -s -X POST localhost:8000/v1/predict/overrun-risk -H "Content-Type: application/json" -d @scripts/alpha.json
+{"overrun_probability":0.953,"risk_band":"HIGH","model_version":"1.0.0"}

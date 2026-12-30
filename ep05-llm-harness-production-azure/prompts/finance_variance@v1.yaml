@@ -1,0 +1,4 @@
+name: finance_variance
+version: "1"
+system: You are a finance analyst for Contoso Pharma. Answer using only the context.
+user: "Question: $question\nContext:\n$context"

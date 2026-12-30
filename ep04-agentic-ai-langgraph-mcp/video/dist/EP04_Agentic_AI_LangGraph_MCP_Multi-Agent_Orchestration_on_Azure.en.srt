@@ -1,0 +1,611 @@
+1
+00:00:00,800 --> 00:00:04,498
+Welcome to Enterprise GenAI and Agentic AI on Azure.
+
+2
+00:00:04,448 --> 00:00:11,502
+This is Episode 4: Agentic AI, LangGraph and MCP, multi-agent orchestration on Azure.
+
+3
+00:00:11,502 --> 00:00:16,272
+Today our Contoso Pharma platform stops answering questions and starts getting work done.
+
+4
+00:00:18,200 --> 00:00:21,414
+Here is the overview and the purpose of this episode.
+
+5
+00:00:21,364 --> 00:00:30,496
+The purpose is simple: turn the retrieval assistant we built so far into a team of cooperating AI agents that can investigate a business question end to end.
+
+6
+00:00:30,496 --> 00:00:35,025
+You will learn what an agent really is, and just as important, when not to use one.
+
+7
+00:00:35,025 --> 00:00:42,805
+We will cover the core agent patterns, then build a LangGraph state graph with parallel agents, a critic loop and a human approval step.
+
+8
+00:00:42,805 --> 00:00:50,369
+We will write two Python MCP servers, connect them to our agents, and finish with the secure production architecture on Azure.
+
+9
+00:00:50,369 --> 00:00:53,596
+Every line of code you see runs, and the tests pass.
+
+10
+00:00:55,520 --> 00:00:58,236
+Quick recap of how this episode connects.
+
+11
+00:00:58,186 --> 00:01:07,179
+Episode one defined the Contoso Pharma business use case, the AI, machine learning and GenAI fundamentals, and the Azure AI architecture.
+
+12
+00:01:07,179 --> 00:01:12,319
+Episode two processed documents into chunks and embeddings in Azure AI Search.
+
+13
+00:01:12,319 --> 00:01:16,822
+Episode three built complete RAG architectures and evaluated them.
+
+14
+00:01:16,822 --> 00:01:26,158
+Episode four, this one, adds orchestration: agents that plan, call tools and collaborate, using that RAG layer as one of their tools.
+
+15
+00:01:26,158 --> 00:01:34,832
+And episode five, LLM harness engineering, performance, security and Azure production, builds directly on the agents we create today.
+
+16
+00:01:36,776 --> 00:01:40,666
+We always start with the business use case, then divide the work.
+
+17
+00:01:40,616 --> 00:01:46,917
+Contoso Pharma is a fictional company with six synthetic R and D projects, Alpha through Foxtrot.
+
+18
+00:01:46,917 --> 00:01:52,950
+A finance controller asks: why is project Alpha over budget, and what does the research evidence say?
+
+19
+00:01:52,950 --> 00:02:01,381
+To answer, someone has to read R and D documents, query finance data, check the variance policy, and get approval for large spend.
+
+20
+00:02:01,381 --> 00:02:05,820
+That is four different skills, four different data sources, and one audit trail.
+
+21
+00:02:05,820 --> 00:02:08,524
+A single prompt cannot do that reliably.
+
+22
+00:02:08,524 --> 00:02:10,833
+A team of specialised agents can.
+
+23
+00:02:12,776 --> 00:02:14,612
+So what is an AI agent?
+
+24
+00:02:14,562 --> 00:02:18,402
+An agent is a large language model running in a loop toward a goal.
+
+25
+00:02:18,402 --> 00:02:25,213
+It plans the next step, acts by calling a tool, observes the result, and reflects on whether the goal is met.
+
+26
+00:02:25,213 --> 00:02:41,233
+Around that loop sit four building blocks: tools through function calling, memory, which can be short term conversation memory, long term knowledge, or working memory for the current task, state that we can checkpoint and resume, and guardrails such as step limits and permissions.
+
+27
+00:02:41,233 --> 00:02:43,491
+The model decides what to do next.
+
+28
+00:02:43,491 --> 00:02:46,016
+Your code decides what it is allowed to do.
+
+29
+00:02:47,984 --> 00:02:53,468
+Before building agents, an important enterprise rule: choose the least autonomy that works.
+
+30
+00:02:53,418 --> 00:02:57,793
+Calculating a budget variance is deterministic code, not an agent.
+
+31
+00:02:57,793 --> 00:03:00,625
+Classifying a document is one model call.
+
+32
+00:03:00,625 --> 00:03:03,367
+A fixed retrieval pipeline is a workflow.
+
+33
+00:03:03,367 --> 00:03:11,556
+Reach for a tool-using agent when the steps are not known in advance, and a multi-agent system when the problem spans domains with different tools and permissions.
+
+34
+00:03:11,556 --> 00:03:17,780
+In our platform, the compliance check stays deterministic, because auditors need the same answer every time.
+
+35
+00:03:19,736 --> 00:03:21,126
+Now the patterns.
+
+36
+00:03:21,076 --> 00:03:23,703
+ReAct interleaves reasoning and tool calls.
+
+37
+00:03:23,703 --> 00:03:29,928
+Plan and execute writes the full plan first, then runs it, which is cheaper and easier to audit.
+
+38
+00:03:29,928 --> 00:03:33,436
+Reflection adds a critic that reviews and corrects the output.
+
+39
+00:03:33,436 --> 00:03:37,173
+A router classifies a request and sends it to the right expert.
+
+40
+00:03:37,173 --> 00:03:44,035
+A supervisor delegates to worker agents, and hierarchical systems stack supervisors for large organisations.
+
+41
+00:03:44,035 --> 00:03:51,714
+Parallel fan-out runs independent agents at the same time, and human in the loop pauses the system for an approval and resumes it later.
+
+42
+00:03:51,714 --> 00:03:58,665
+Our build uses five of these together: router, supervisor, parallel fan-out, critic and human approval.
+
+43
+00:04:00,608 --> 00:04:03,656
+With the use case defined, we divide the work.
+
+44
+00:04:03,606 --> 00:04:08,198
+The user intent agent works out which domains and projects the question touches.
+
+45
+00:04:08,198 --> 00:04:10,392
+The supervisor fans the work out.
+
+46
+00:04:10,392 --> 00:04:22,968
+The R and D research agent retrieves cited evidence through the contoso R and D MCP server, while the finance agent pulls budget versus actual and cost drivers through the contoso finance MCP server.
+
+47
+00:04:22,968 --> 00:04:26,387
+The compliance agent applies policy with plain code.
+
+48
+00:04:26,387 --> 00:04:34,869
+The report writer drafts a cited brief, the critic checks every citation and number, and a human approver signs off when policy requires it.
+
+49
+00:04:34,869 --> 00:04:41,361
+In the full capstone we add clinical research, data analytics and retrieval agents using the same pattern.
+
+50
+00:04:43,304 --> 00:04:46,059
+LangGraph is our orchestration framework.
+
+51
+00:04:46,009 --> 00:04:48,177
+You describe the system as a graph.
+
+52
+00:04:48,177 --> 00:04:51,430
+The state is a typed dictionary shared by every node.
+
+53
+00:04:51,430 --> 00:04:53,917
+Nodes are functions, here our agents.
+
+54
+00:04:53,917 --> 00:04:59,542
+Edges define what runs next, and conditional edges let the code or the model choose the path.
+
+55
+00:04:59,542 --> 00:05:08,776
+The Send API fans out to agents in parallel, and Command lets a node update state and jump to another node, which is how our critic loops back to the writer.
+
+56
+00:05:08,776 --> 00:05:17,973
+A checkpointer saves state after every step, which gives us memory, crash recovery, time travel debugging and the interrupt function for human approval.
+
+57
+00:05:17,973 --> 00:05:21,723
+This diagram is generated directly from our compiled graph.
+
+58
+00:05:23,672 --> 00:05:24,781
+Let's build it.
+
+59
+00:05:24,731 --> 00:05:25,968
+First the state.
+
+60
+00:05:25,968 --> 00:05:28,366
+PlatformState is a typed dictionary.
+
+61
+00:05:28,366 --> 00:05:38,264
+Fields like evidence, finance and trace use an annotated reducer, operator add, so when two agents run in parallel their results are appended instead of overwritten.
+
+62
+00:05:38,264 --> 00:05:42,448
+The intent agent reads the question and picks the domains and projects.
+
+63
+00:05:42,448 --> 00:05:50,611
+In production you would swap these keyword rules for an Azure OpenAI structured output call, but notice it returns only the keys it changes.
+
+64
+00:05:50,611 --> 00:05:55,484
+The supervisor route function returns a list of Send objects, one per domain.
+
+65
+00:05:55,484 --> 00:05:58,775
+That single line is parallel multi-agent execution.
+
+66
+00:06:00,704 --> 00:06:03,025
+Next, the specialist agents.
+
+67
+00:06:02,975 --> 00:06:04,914
+Each one is an async node.
+
+68
+00:06:04,914 --> 00:06:16,074
+The R and D agent calls the search research tool on the R and D MCP server for each project, and the finance agent calls budget versus actual and top cost drivers on the finance server.
+
+69
+00:06:16,074 --> 00:06:18,243
+They never touch a database directly.
+
+70
+00:06:18,243 --> 00:06:21,610
+They only see tools that the MCP servers expose.
+
+71
+00:06:21,610 --> 00:06:35,041
+The compliance agent is deliberately plain Python: if the variance is above ten percent, an explanation is required, and if any single spend exceeds two hundred and fifty thousand dollars, the human approval flag is set.
+
+72
+00:06:36,968 --> 00:06:39,302
+Now reflection and human in the loop.
+
+73
+00:06:39,252 --> 00:06:44,940
+The critic checks that every evidence document is cited and every actual figure appears in the draft.
+
+74
+00:06:44,940 --> 00:06:51,688
+If not, it returns a Command that routes back to the report agent, with a revision limit so it can never loop forever.
+
+75
+00:06:51,688 --> 00:06:56,905
+Human approval calls interrupt, which pauses the graph and saves state in the checkpointer.
+
+76
+00:06:56,905 --> 00:07:02,823
+Later, a Command with resume continues from exactly that point, even in a different process.
+
+77
+00:07:02,823 --> 00:07:06,905
+Finally we add the nodes and edges and compile the graph with a checkpointer.
+
+78
+00:07:08,864 --> 00:07:11,861
+Now MCP, the Model Context Protocol.
+
+79
+00:07:11,811 --> 00:07:16,709
+MCP is an open standard for connecting AI applications to tools and data.
+
+80
+00:07:16,709 --> 00:07:20,561
+The host is your AI application, here the LangGraph platform.
+
+81
+00:07:20,561 --> 00:07:24,681
+Inside it, one MCP client connects to each MCP server.
+
+82
+00:07:24,681 --> 00:07:31,824
+A server exposes three things: tools the model can call, resources it can read, and prompts it can reuse.
+
+83
+00:07:31,824 --> 00:07:38,048
+Transport is standard input output for local servers, or streamable HTTP for remote ones.
+
+84
+00:07:38,048 --> 00:07:47,066
+The big win: you write a tool once, and every MCP compatible host can use it, from LangGraph to Azure AI Foundry agents to GitHub Copilot.
+
+85
+00:07:48,992 --> 00:07:51,951
+How does MCP compare with plain function calling?
+
+86
+00:07:51,901 --> 00:07:53,482
+They are not competitors.
+
+87
+00:07:53,482 --> 00:07:56,454
+Function calling is how the model asks for a tool.
+
+88
+00:07:56,454 --> 00:08:00,294
+MCP is how tools are packaged, discovered and secured.
+
+89
+00:08:00,294 --> 00:08:04,401
+With function calling alone, tools live inside one application.
+
+90
+00:08:04,401 --> 00:08:13,827
+With MCP they become reusable servers, discovered at runtime, with their own authentication, and that is exactly what an enterprise tool platform needs.
+
+91
+00:08:15,752 --> 00:08:18,124
+Here is the finance MCP server.
+
+92
+00:08:18,074 --> 00:08:24,668
+We use the official MCP Python SDK, version two, where the server class is called MCPServer.
+
+93
+00:08:24,668 --> 00:08:28,176
+Each Python function with the tool decorator becomes a tool.
+
+94
+00:08:28,176 --> 00:08:33,138
+Type hints become the input schema and the docstring becomes the description the model reads.
+
+95
+00:08:33,138 --> 00:08:36,008
+Budget versus actual returns the variance.
+
+96
+00:08:36,008 --> 00:08:43,291
+Over budget projects applies the policy threshold, and the finance policy resource exposes read-only policy text.
+
+97
+00:08:43,291 --> 00:08:50,778
+The R and D server is built the same way, with a search tool, a projects resource and a reusable research summary prompt.
+
+98
+00:08:52,736 --> 00:09:02,072
+On the host side, the MCP hub starts one client per server over standard input output, using an async exit stack so every connection closes cleanly.
+
+99
+00:09:02,022 --> 00:09:09,790
+List tools discovers what each server offers at runtime, and call routes a tool call to the right server and returns structured content.
+
+100
+00:09:09,790 --> 00:09:14,395
+Moving to production means changing the transport to streamable HTTP.
+
+101
+00:09:14,395 --> 00:09:16,474
+The agents don't change at all.
+
+102
+00:09:18,392 --> 00:09:19,437
+Let's run it.
+
+103
+00:09:19,387 --> 00:09:23,278
+The hub discovers five tools across two MCP servers.
+
+104
+00:09:23,278 --> 00:09:27,691
+The intent agent routes to both R and D and finance for project Alpha.
+
+105
+00:09:27,691 --> 00:09:30,114
+The two specialists run in parallel.
+
+106
+00:09:30,114 --> 00:09:34,910
+Compliance raises two policy notes, so the graph pauses with an interrupt.
+
+107
+00:09:34,910 --> 00:09:37,678
+We resume with the finance controller's approval.
+
+108
+00:09:37,678 --> 00:09:54,222
+The report is grounded: actual five point one five million against a budget of four point two million, twenty two point six percent over, driven by CRO services, and backed by research documents RD one and RD two, which explain the extra CRO sites.
+
+109
+00:09:56,168 --> 00:09:58,910
+And we test it like any enterprise software.
+
+110
+00:09:58,860 --> 00:10:05,135
+Unit tests cover the finance maths, the policy threshold, retrieval filtering and intent routing.
+
+111
+00:10:05,135 --> 00:10:10,263
+A graph test checks the interrupt and resume flow and verifies the citations.
+
+112
+00:10:10,263 --> 00:10:15,110
+An integration test starts both MCP servers over standard input output.
+
+113
+00:10:15,110 --> 00:10:19,485
+Six tests, all passing in under three seconds, with no cloud costs.
+
+114
+00:10:21,416 --> 00:10:23,979
+Here is how this runs in production on Azure.
+
+115
+00:10:23,929 --> 00:10:30,103
+Users reach the platform through Azure API Management, authenticated with Microsoft Entra ID.
+
+116
+00:10:30,103 --> 00:10:36,952
+The LangGraph orchestrator runs on Azure Container Apps, calling Azure OpenAI models in Azure AI Foundry.
+
+117
+00:10:36,952 --> 00:10:45,026
+Its checkpointer writes to a durable store such as Azure Database for PostgreSQL or Cosmos DB, so approvals can wait for days.
+
+118
+00:10:45,026 --> 00:10:54,554
+The MCP servers run as separate container apps behind API Management, which acts as the MCP gateway with OAuth, rate limits and audit logs.
+
+119
+00:10:54,554 --> 00:11:00,766
+They reach Azure AI Search, Azure SQL and Databricks, and long-running jobs go through Service Bus.
+
+120
+00:11:00,766 --> 00:11:08,126
+Secrets live in Key Vault with managed identities, and every agent step is traced to Application Insights through OpenTelemetry.
+
+121
+00:11:10,064 --> 00:11:12,334
+Where does LangGraph sit in the landscape?
+
+122
+00:11:12,284 --> 00:11:18,993
+LangGraph gives explicit graphs, checkpoints and human in the loop, ideal for custom auditable orchestration.
+
+123
+00:11:18,993 --> 00:11:26,531
+Microsoft Agent Framework is the successor to Semantic Kernel and AutoGen, for teams standardising on the Microsoft stack.
+
+124
+00:11:26,531 --> 00:11:37,207
+Semantic Kernel remains common in existing codebases, AutoGen is great for prototyping agent conversations, and LlamaIndex Workflows shine for document heavy pipelines.
+
+125
+00:11:37,207 --> 00:11:43,036
+Azure AI Foundry Agent Service gives you managed hosted agents that can also call MCP tools.
+
+126
+00:11:43,036 --> 00:11:48,317
+Because our tools are MCP servers, we can move between these frameworks without rewriting them.
+
+127
+00:11:50,240 --> 00:11:54,334
+Agents act, so security and reliability matter more than ever.
+
+128
+00:11:54,284 --> 00:11:58,608
+Treat every tool output as untrusted data to defend against prompt injection.
+
+129
+00:11:58,608 --> 00:12:02,345
+Allow list and pin MCP servers to prevent tool poisoning.
+
+130
+00:12:02,345 --> 00:12:08,608
+Give each agent its own least privilege identity, and enforce authentication and authorisation at the gateway.
+
+131
+00:12:08,608 --> 00:12:12,651
+Stop runaway loops with revision limits, step limits and timeouts.
+
+132
+00:12:12,651 --> 00:12:17,753
+Make tools idempotent so retries are safe, and rely on checkpoints for recovery.
+
+133
+00:12:17,753 --> 00:12:23,417
+Control cost with parallel fan-out and small models for routing, and trace every agent step.
+
+134
+00:12:23,417 --> 00:12:30,266
+And remember: the agent recommends; regulated finance and clinical decisions stay with accountable humans.
+
+135
+00:12:32,216 --> 00:12:35,953
+Before we wrap up, test yourself with these interview questions.
+
+136
+00:12:35,903 --> 00:12:37,523
+When would you not use an agent?
+
+137
+00:12:37,523 --> 00:12:40,112
+How do reducers make parallel nodes safe?
+
+138
+00:12:40,112 --> 00:12:43,301
+How do interrupt and a checkpointer enable human approval?
+
+139
+00:12:43,301 --> 00:12:46,489
+What are MCP tools, resources and prompts?
+
+140
+00:12:46,489 --> 00:12:49,410
+How do MCP and function calling work together?
+
+141
+00:12:49,410 --> 00:12:52,191
+And how would you secure MCP servers on Azure?
+
+142
+00:12:52,191 --> 00:12:54,780
+Pause the video and answer them out loud.
+
+143
+00:12:54,780 --> 00:12:57,842
+If you can, you are ready to design agent systems.
+
+144
+00:12:59,792 --> 00:13:01,093
+Key takeaways.
+
+145
+00:13:01,043 --> 00:13:05,086
+Start with the business use case, then divide the work into agents.
+
+146
+00:13:05,086 --> 00:13:09,231
+Use the least autonomy that works, and keep policy deterministic.
+
+147
+00:13:09,231 --> 00:13:17,216
+In LangGraph, typed state, Send and Command give you parallelism and loops, and a checkpointer with interrupt gives you durable human approval.
+
+148
+00:13:17,216 --> 00:13:28,275
+MCP turns tools into reusable, secured servers, and Azure Container Apps, API Management, Entra ID, Key Vault and Application Insights take it to production.
+
+149
+00:13:28,275 --> 00:13:30,991
+The full source code is linked in the description.
+
+150
+00:13:32,912 --> 00:13:38,001
+Thanks for watching Episode 4 of Enterprise GenAI and Agentic AI on Azure.
+
+151
+00:13:37,951 --> 00:13:44,583
+If this helped you, hit the like button, subscribe to the channel and turn on notifications so you never miss an episode.
+
+152
+00:13:44,583 --> 00:13:49,086
+Share it with your team, and tell me in the comments which agent pattern you are building with.
+
+153
+00:13:49,086 --> 00:13:50,221
+See you soon.

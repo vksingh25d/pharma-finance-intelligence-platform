@@ -1,0 +1,6 @@
+// Application Insights: P50 / P95 / P99 latency of the /ask endpoint, 5-minute bins
+requests
+| where timestamp > ago(1h) and name has "/ask"
+| summarize avg_ms = avg(duration), p50 = percentile(duration, 50), p95 = percentile(duration, 95),
+            p99 = percentile(duration, 99), rpm = count() by bin(timestamp, 5m)
+| render timechart

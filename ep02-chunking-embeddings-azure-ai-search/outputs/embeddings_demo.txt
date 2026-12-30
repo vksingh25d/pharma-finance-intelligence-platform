@@ -1,0 +1,8 @@
+model dimensions : 384
+vector norm      : 1.0000 (L2-normalised)
+first 6 values   : [0.0399, 0.014, 0.0036, -0.0391, -0.0235, 0.0165]
+
+pair         cosine      dot   euclid  manhattan
+S1 vs S2      0.448    0.448    1.051     16.595
+S1 vs S3      0.212    0.212    1.256     20.381
+S2 vs S3      0.076    0.076    1.360     21.363

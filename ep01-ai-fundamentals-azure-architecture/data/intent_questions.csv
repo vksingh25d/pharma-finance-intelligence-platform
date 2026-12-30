@@ -1,0 +1,976 @@
+question,intent,template_id
+List drug development reports for Project Omicron,rd_research,rd_research-7
+What does the policy say about consultant expenses in Clinical Operations?,compliance,compliance-6
+What is the scientific hypothesis behind Project Sigma?,rd_research,rd_research-6
+I need to know: Identify projects exceeding their allocated budgets,finance,finance-2
+Compare findings across biomarkers research papers,rd_research,rd_research-2
+Can you Prepare a quarterly R&D portfolio report,reporting,reporting-2
+I need to know: Which regulatory guidelines apply to Neuroscience trials?,compliance,compliance-0
+Quick question: Show purchase orders raised by Clinical Operations,finance,finance-7
+I need to know: Which audit findings are open for Translational Medicine?,compliance,compliance-5
+What is the scientific hypothesis behind Project Delta?,rd_research,rd_research-6
+Draft a one-page status report for Project Omega,reporting,reporting-5
+Quick question: Compare findings across pharmacokinetics research papers,rd_research,rd_research-2
+Show vendor invoices for Project Epsilon in March,finance,finance-5
+List adverse events reported in the Project Iota clinical study,clinical,clinical-1
+I need to know: Explain the major cost drivers in Translational Medicine,finance,finance-3
+Draft a one-page status report for Project Beta,reporting,reporting-5
+Please What were the key results of the mRNA vaccines assay in Project Gamma?,rd_research,rd_research-3
+Please Show purchase orders raised by Clinical Operations,finance,finance-7
+Draft a one-page status report for Project Beta,reporting,reporting-5
+Can you What is the primary endpoint of the Neuroscience study?,clinical,clinical-3
+What were the key results of the mRNA vaccines assay in Project Delta?,rd_research,rd_research-3
+Please What were the key results of the kinase inhibitors assay in Project Lambda?,rd_research,rd_research-3
+I need to know: Which regulatory guidelines apply to Neuroscience trials?,compliance,compliance-0
+Quick question: How many patients completed the Project Omega trial?,clinical,clinical-4
+I need to know: What is the budget variance for Project Epsilon?,finance,finance-1
+I need to know: Identify anomalies in project expenditure for Project Tau,finance,finance-8
+When is the next interim analysis for the Phase I study?,clinical,clinical-6
+Quick question: Create an executive summary for Project Alpha,reporting,reporting-1
+What is the current budget for Project Omicron?,finance,finance-0
+Quick question: What is the primary endpoint of the Oncology study?,clinical,clinical-3
+Summarize the research findings of Project Lambda,rd_research,rd_research-0
+Find research documents related to pharmacokinetics,rd_research,rd_research-1
+I need to know: Identify projects exceeding their allocated budgets,finance,finance-2
+Can you List adverse events reported in the Project Delta clinical study,clinical,clinical-1
+Can you What does the policy say about consultant expenses in Discovery Biology?,compliance,compliance-6
+Please Compare R&D expenditure across departments,finance,finance-4
+I need to know: Produce a slide-ready overview of the Immunology portfolio,reporting,reporting-6
+Quick question: Prepare a quarterly R&D portfolio report,reporting,reporting-2
+Quick question: What is the forecast spend for Project Phi this quarter?,finance,finance-6
+What is the budget variance for Project Sigma?,finance,finance-1
+What is the primary endpoint of the Respiratory study?,clinical,clinical-3
+Quick question: What is the primary endpoint of the Oncology study?,clinical,clinical-3
+Please What is the primary endpoint of the Oncology study?,clinical,clinical-3
+Quick question: What is the enrollment status of the Phase I trial for Project Theta?,clinical,clinical-0
+Which regulatory guidelines apply to Neuroscience trials?,compliance,compliance-0
+What does the policy say about consultant expenses in Discovery Biology?,compliance,compliance-6
+Quick question: What is the budget variance for Project Zeta?,finance,finance-1
+Which laboratory reports mention pharmacokinetics?,rd_research,rd_research-4
+Please Show purchase orders raised by Regulatory Affairs,finance,finance-7
+Is the vendor contract for Project Sigma compliant with the financial policy?,compliance,compliance-2
+Can you Draft a one-page status report for Project Kappa,reporting,reporting-5
+Show purchase orders raised by Discovery Biology,finance,finance-7
+Find research documents related to biomarkers,rd_research,rd_research-1
+What does the policy say about consultant expenses in Discovery Biology?,compliance,compliance-6
+I need to know: How many patients completed the Project Phi trial?,clinical,clinical-4
+How many patients completed the Project Lambda trial?,clinical,clinical-4
+How many patients completed the Project Kappa trial?,clinical,clinical-4
+Please Compare findings across kinase inhibitors research papers,rd_research,rd_research-2
+Show vendor invoices for Project Lambda in June,finance,finance-5
+Can you What is the primary endpoint of the Vaccines study?,clinical,clinical-3
+What is the primary endpoint of the Respiratory study?,clinical,clinical-3
+What is the enrollment status of the Phase I trial for Project Alpha?,clinical,clinical-0
+Can you Is the vendor contract for Project Omicron compliant with the financial policy?,compliance,compliance-2
+Combine R&D and finance information to produce project intelligence for Project Theta,reporting,reporting-4
+I need to know: Show purchase orders raised by Discovery Biology,finance,finance-7
+Generate a monthly financial report for September,reporting,reporting-0
+Quick question: What is the current budget for Project Kappa?,finance,finance-0
+Compare findings across cell therapy research papers,rd_research,rd_research-2
+I need to know: Retrieve evidence supporting the research summary for Project Kappa,rd_research,rd_research-5
+Produce a slide-ready overview of the Neuroscience portfolio,reporting,reporting-6
+Please Show vendor invoices for Project Lambda in April,finance,finance-5
+Can you What approvals are required before sharing Project Tau data externally?,compliance,compliance-3
+Quick question: Which regulatory guidelines apply to Immunology trials?,compliance,compliance-0
+I need to know: Show purchase orders raised by Regulatory Affairs,finance,finance-7
+Please Show the clinical trial metadata for Project Gamma,clinical,clinical-5
+I need to know: Compare findings across monoclonal antibodies research papers,rd_research,rd_research-2
+I need to know: Draft a one-page status report for Project Beta,reporting,reporting-5
+Can you Build a budget versus actual summary for Discovery Biology,reporting,reporting-3
+Does Project Kappa follow good clinical practice for monoclonal antibodies?,compliance,compliance-1
+I need to know: What is the enrollment status of the Phase I trial for Project Zeta?,clinical,clinical-0
+Quick question: Explain the major cost drivers in Discovery Biology,finance,finance-3
+I need to know: When is the next interim analysis for the Phase I study?,clinical,clinical-6
+Which regulatory guidelines apply to Oncology trials?,compliance,compliance-0
+Quick question: Explain the major cost drivers in Regulatory Affairs,finance,finance-3
+Generate a monthly financial report for June,reporting,reporting-0
+Please Identify projects exceeding their allocated budgets,finance,finance-2
+I need to know: Does Project Sigma follow good clinical practice for protein degradation?,compliance,compliance-1
+Quick question: Combine R&D and finance information to produce project intelligence for Project Zeta,reporting,reporting-4
+I need to know: What were the key results of the monoclonal antibodies assay in Project Omicron?,rd_research,rd_research-3
+What is the current budget for Project Lambda?,finance,finance-0
+Please Compare R&D expenditure across departments,finance,finance-4
+Quick question: Show the clinical trial metadata for Project Tau,clinical,clinical-5
+Please Which laboratory reports mention protein degradation?,rd_research,rd_research-4
+Produce a slide-ready overview of the Oncology portfolio,reporting,reporting-6
+Which trial sites are recruiting patients for Project Zeta?,clinical,clinical-2
+Quick question: What does the policy say about consultant expenses in Translational Medicine?,compliance,compliance-6
+Can you When is the next interim analysis for the Phase I study?,clinical,clinical-6
+Please How many patients completed the Project Gamma trial?,clinical,clinical-4
+I need to know: Show vendor invoices for Project Delta in December,finance,finance-5
+I need to know: Combine R&D and finance information to produce project intelligence for Project Beta,reporting,reporting-4
+Identify anomalies in project expenditure for Project Alpha,finance,finance-8
+When is the next interim analysis for the Phase II study?,clinical,clinical-6
+Quick question: Show vendor invoices for Project Omega in July,finance,finance-5
+Please Create an executive summary for Project Tau,reporting,reporting-1
+Please Explain the major cost drivers in Discovery Biology,finance,finance-3
+Please Produce a slide-ready overview of the Respiratory portfolio,reporting,reporting-6
+Compare findings across kinase inhibitors research papers,rd_research,rd_research-2
+Which trial sites are recruiting patients for Project Tau?,clinical,clinical-2
+What is the primary endpoint of the Neuroscience study?,clinical,clinical-3
+Quick question: What does the policy say about consultant expenses in Discovery Biology?,compliance,compliance-6
+I need to know: Compare findings across biomarkers research papers,rd_research,rd_research-2
+List adverse events reported in the Project Epsilon clinical study,clinical,clinical-1
+Find research documents related to kinase inhibitors,rd_research,rd_research-1
+I need to know: Show purchase orders raised by Clinical Operations,finance,finance-7
+Please What is the enrollment status of the Phase II trial for Project Phi?,clinical,clinical-0
+Please Identify anomalies in project expenditure for Project Sigma,finance,finance-8
+Quick question: Explain the major cost drivers in Regulatory Affairs,finance,finance-3
+Quick question: Build a budget versus actual summary for Regulatory Affairs,reporting,reporting-3
+What is the current budget for Project Eta?,finance,finance-0
+Quick question: Explain the major cost drivers in Translational Medicine,finance,finance-3
+What is the primary endpoint of the Neuroscience study?,clinical,clinical-3
+Prepare a quarterly R&D portfolio report,reporting,reporting-2
+Quick question: Does Project Beta follow good clinical practice for cell therapy?,compliance,compliance-1
+Show the clinical trial metadata for Project Omicron,clinical,clinical-5
+Produce a slide-ready overview of the Immunology portfolio,reporting,reporting-6
+Which regulatory guidelines apply to Vaccines trials?,compliance,compliance-0
+How many patients completed the Project Alpha trial?,clinical,clinical-4
+I need to know: Show vendor invoices for Project Phi in January,finance,finance-5
+What approvals are required before sharing Project Gamma data externally?,compliance,compliance-3
+Quick question: Which trial sites are recruiting patients for Project Epsilon?,clinical,clinical-2
+Quick question: Combine R&D and finance information to produce project intelligence for Project Beta,reporting,reporting-4
+Can you When is the next interim analysis for the Phase II study?,clinical,clinical-6
+What is the primary endpoint of the Respiratory study?,clinical,clinical-3
+I need to know: Compare findings across pharmacokinetics research papers,rd_research,rd_research-2
+Can you What is the forecast spend for Project Alpha this quarter?,finance,finance-6
+What is the budget variance for Project Theta?,finance,finance-1
+Which inclusion criteria are used in the Immunology trial?,clinical,clinical-7
+Please Retrieve evidence supporting the research summary for Project Theta,rd_research,rd_research-5
+Quick question: Show purchase orders raised by Clinical Operations,finance,finance-7
+I need to know: Identify anomalies in project expenditure for Project Tau,finance,finance-8
+What is the primary endpoint of the Respiratory study?,clinical,clinical-3
+Please Produce a slide-ready overview of the Immunology portfolio,reporting,reporting-6
+What approvals are required before sharing Project Kappa data externally?,compliance,compliance-3
+Generate a monthly financial report for April,reporting,reporting-0
+Which laboratory reports mention protein degradation?,rd_research,rd_research-4
+Please What is the budget variance for Project Sigma?,finance,finance-1
+Can you Produce a slide-ready overview of the Vaccines portfolio,reporting,reporting-6
+I need to know: How many patients completed the Project Phi trial?,clinical,clinical-4
+Quick question: Show vendor invoices for Project Alpha in August,finance,finance-5
+Which inclusion criteria are used in the Oncology trial?,clinical,clinical-7
+I need to know: List drug development reports for Project Iota,rd_research,rd_research-7
+Please Which audit findings are open for Regulatory Affairs?,compliance,compliance-5
+Please Combine R&D and finance information to produce project intelligence for Project Lambda,reporting,reporting-4
+Please What approvals are required before sharing Project Kappa data externally?,compliance,compliance-3
+When is the next interim analysis for the Phase I study?,clinical,clinical-6
+What is the budget variance for Project Phi?,finance,finance-1
+Can you Retrieve evidence supporting the research summary for Project Eta,rd_research,rd_research-5
+Can you Show the clinical trial metadata for Project Alpha,clinical,clinical-5
+Prepare a quarterly R&D portfolio report,reporting,reporting-2
+I need to know: List drug development reports for Project Beta,rd_research,rd_research-7
+Check data privacy requirements for Project Iota trial data,compliance,compliance-4
+I need to know: Generate a monthly financial report for December,reporting,reporting-0
+Can you Show vendor invoices for Project Alpha in April,finance,finance-5
+Can you What is the scientific hypothesis behind Project Zeta?,rd_research,rd_research-6
+Show vendor invoices for Project Beta in February,finance,finance-5
+Please What approvals are required before sharing Project Alpha data externally?,compliance,compliance-3
+Quick question: Show the clinical trial metadata for Project Eta,clinical,clinical-5
+Quick question: What were the key results of the toxicology assay in Project Eta?,rd_research,rd_research-3
+Quick question: Find research documents related to biomarkers,rd_research,rd_research-1
+Which trial sites are recruiting patients for Project Omega?,clinical,clinical-2
+Which audit findings are open for Clinical Operations?,compliance,compliance-5
+Quick question: Produce a slide-ready overview of the Respiratory portfolio,reporting,reporting-6
+I need to know: Does Project Beta follow good clinical practice for pharmacokinetics?,compliance,compliance-1
+Please What is the scientific hypothesis behind Project Kappa?,rd_research,rd_research-6
+Quick question: Show vendor invoices for Project Gamma in February,finance,finance-5
+What is the budget variance for Project Epsilon?,finance,finance-1
+Compare findings across monoclonal antibodies research papers,rd_research,rd_research-2
+Please Retrieve evidence supporting the research summary for Project Zeta,rd_research,rd_research-5
+What is the current budget for Project Phi?,finance,finance-0
+Please Generate a monthly financial report for January,reporting,reporting-0
+What approvals are required before sharing Project Zeta data externally?,compliance,compliance-3
+I need to know: Which audit findings are open for Regulatory Affairs?,compliance,compliance-5
+I need to know: Compare R&D expenditure across departments,finance,finance-4
+Please Draft a one-page status report for Project Lambda,reporting,reporting-5
+Quick question: Which inclusion criteria are used in the Respiratory trial?,clinical,clinical-7
+Compare R&D expenditure across departments,finance,finance-4
+Does Project Kappa follow good clinical practice for protein degradation?,compliance,compliance-1
+Find research documents related to protein degradation,rd_research,rd_research-1
+What approvals are required before sharing Project Omega data externally?,compliance,compliance-3
+When is the next interim analysis for the Phase I study?,clinical,clinical-6
+I need to know: Is the vendor contract for Project Tau compliant with the financial policy?,compliance,compliance-2
+Please Which regulatory guidelines apply to Vaccines trials?,compliance,compliance-0
+Build a budget versus actual summary for Discovery Biology,reporting,reporting-3
+Please Compare R&D expenditure across departments,finance,finance-4
+Quick question: Show vendor invoices for Project Phi in June,finance,finance-5
+Quick question: Produce a slide-ready overview of the Vaccines portfolio,reporting,reporting-6
+Quick question: Is the vendor contract for Project Sigma compliant with the financial policy?,compliance,compliance-2
+Please Build a budget versus actual summary for Discovery Biology,reporting,reporting-3
+Please Find research documents related to kinase inhibitors,rd_research,rd_research-1
+Find research documents related to biomarkers,rd_research,rd_research-1
+Check data privacy requirements for Project Kappa trial data,compliance,compliance-4
+List drug development reports for Project Gamma,rd_research,rd_research-7
+Please How many patients completed the Project Kappa trial?,clinical,clinical-4
+Can you Explain the major cost drivers in Clinical Operations,finance,finance-3
+List adverse events reported in the Project Epsilon clinical study,clinical,clinical-1
+I need to know: How many patients completed the Project Lambda trial?,clinical,clinical-4
+Can you What is the forecast spend for Project Iota this quarter?,finance,finance-6
+Can you Show purchase orders raised by Regulatory Affairs,finance,finance-7
+Which laboratory reports mention mRNA vaccines?,rd_research,rd_research-4
+Show vendor invoices for Project Kappa in February,finance,finance-5
+What were the key results of the pharmacokinetics assay in Project Alpha?,rd_research,rd_research-3
+Combine R&D and finance information to produce project intelligence for Project Iota,reporting,reporting-4
+Can you Build a budget versus actual summary for Discovery Biology,reporting,reporting-3
+What were the key results of the mRNA vaccines assay in Project Alpha?,rd_research,rd_research-3
+What is the enrollment status of the Phase II trial for Project Delta?,clinical,clinical-0
+Can you Which regulatory guidelines apply to Oncology trials?,compliance,compliance-0
+Show the clinical trial metadata for Project Theta,clinical,clinical-5
+Quick question: Which audit findings are open for Discovery Biology?,compliance,compliance-5
+Please Generate a monthly financial report for May,reporting,reporting-0
+Please When is the next interim analysis for the Phase II study?,clinical,clinical-6
+Please Summarize the research findings of Project Omicron,rd_research,rd_research-0
+Quick question: Which laboratory reports mention biomarkers?,rd_research,rd_research-4
+When is the next interim analysis for the Phase III study?,clinical,clinical-6
+Identify projects exceeding their allocated budgets,finance,finance-2
+Which trial sites are recruiting patients for Project Theta?,clinical,clinical-2
+What is the enrollment status of the Phase I trial for Project Omega?,clinical,clinical-0
+Which trial sites are recruiting patients for Project Tau?,clinical,clinical-2
+Quick question: Summarize the research findings of Project Beta,rd_research,rd_research-0
+Compare findings across mRNA vaccines research papers,rd_research,rd_research-2
+Does Project Omicron follow good clinical practice for monoclonal antibodies?,compliance,compliance-1
+Please Create an executive summary for Project Lambda,reporting,reporting-1
+Quick question: Prepare a quarterly R&D portfolio report,reporting,reporting-2
+Can you What approvals are required before sharing Project Delta data externally?,compliance,compliance-3
+Quick question: What were the key results of the pharmacokinetics assay in Project Phi?,rd_research,rd_research-3
+I need to know: Show purchase orders raised by Regulatory Affairs,finance,finance-7
+What is the enrollment status of the Phase II trial for Project Epsilon?,clinical,clinical-0
+Please Explain the major cost drivers in Clinical Operations,finance,finance-3
+Identify anomalies in project expenditure for Project Gamma,finance,finance-8
+Quick question: Draft a one-page status report for Project Lambda,reporting,reporting-5
+Prepare a quarterly R&D portfolio report,reporting,reporting-2
+Show vendor invoices for Project Eta in September,finance,finance-5
+Create an executive summary for Project Lambda,reporting,reporting-1
+Find research documents related to pharmacokinetics,rd_research,rd_research-1
+What were the key results of the cell therapy assay in Project Tau?,rd_research,rd_research-3
+Summarize the research findings of Project Sigma,rd_research,rd_research-0
+What is the budget variance for Project Theta?,finance,finance-1
+Which audit findings are open for Regulatory Affairs?,compliance,compliance-5
+I need to know: Identify projects exceeding their allocated budgets,finance,finance-2
+I need to know: When is the next interim analysis for the Phase III study?,clinical,clinical-6
+Identify projects exceeding their allocated budgets,finance,finance-2
+Show vendor invoices for Project Zeta in April,finance,finance-5
+Combine R&D and finance information to produce project intelligence for Project Zeta,reporting,reporting-4
+Quick question: List adverse events reported in the Project Beta clinical study,clinical,clinical-1
+Please Which laboratory reports mention protein degradation?,rd_research,rd_research-4
+Show the clinical trial metadata for Project Theta,clinical,clinical-5
+Please When is the next interim analysis for the Phase II study?,clinical,clinical-6
+Which trial sites are recruiting patients for Project Phi?,clinical,clinical-2
+Create an executive summary for Project Lambda,reporting,reporting-1
+Quick question: Compare R&D expenditure across departments,finance,finance-4
+Please List drug development reports for Project Theta,rd_research,rd_research-7
+Show purchase orders raised by Discovery Biology,finance,finance-7
+What were the key results of the pharmacokinetics assay in Project Delta?,rd_research,rd_research-3
+Can you What is the current budget for Project Iota?,finance,finance-0
+Please What is the budget variance for Project Kappa?,finance,finance-1
+Identify anomalies in project expenditure for Project Zeta,finance,finance-8
+Please List adverse events reported in the Project Sigma clinical study,clinical,clinical-1
+Quick question: Combine R&D and finance information to produce project intelligence for Project Kappa,reporting,reporting-4
+What is the enrollment status of the Phase II trial for Project Eta?,clinical,clinical-0
+Produce a slide-ready overview of the Immunology portfolio,reporting,reporting-6
+Which audit findings are open for Discovery Biology?,compliance,compliance-5
+I need to know: What is the current budget for Project Epsilon?,finance,finance-0
+List adverse events reported in the Project Alpha clinical study,clinical,clinical-1
+I need to know: Create an executive summary for Project Epsilon,reporting,reporting-1
+I need to know: How many patients completed the Project Gamma trial?,clinical,clinical-4
+What does the policy say about consultant expenses in Regulatory Affairs?,compliance,compliance-6
+I need to know: Show purchase orders raised by Clinical Operations,finance,finance-7
+I need to know: Build a budget versus actual summary for Regulatory Affairs,reporting,reporting-3
+Create an executive summary for Project Gamma,reporting,reporting-1
+Explain the major cost drivers in Discovery Biology,finance,finance-3
+Please Is the vendor contract for Project Omega compliant with the financial policy?,compliance,compliance-2
+Quick question: Show the clinical trial metadata for Project Beta,clinical,clinical-5
+Summarize the research findings of Project Sigma,rd_research,rd_research-0
+Please What is the scientific hypothesis behind Project Tau?,rd_research,rd_research-6
+Can you Show vendor invoices for Project Gamma in May,finance,finance-5
+Can you Draft a one-page status report for Project Eta,reporting,reporting-5
+Combine R&D and finance information to produce project intelligence for Project Beta,reporting,reporting-4
+Which regulatory guidelines apply to Immunology trials?,compliance,compliance-0
+Which audit findings are open for Discovery Biology?,compliance,compliance-5
+What is the forecast spend for Project Lambda this quarter?,finance,finance-6
+Combine R&D and finance information to produce project intelligence for Project Gamma,reporting,reporting-4
+Please Prepare a quarterly R&D portfolio report,reporting,reporting-2
+Combine R&D and finance information to produce project intelligence for Project Omega,reporting,reporting-4
+Which regulatory guidelines apply to Oncology trials?,compliance,compliance-0
+Please Compare R&D expenditure across departments,finance,finance-4
+Can you What is the forecast spend for Project Kappa this quarter?,finance,finance-6
+I need to know: Produce a slide-ready overview of the Neuroscience portfolio,reporting,reporting-6
+Can you Does Project Phi follow good clinical practice for mRNA vaccines?,compliance,compliance-1
+Can you Produce a slide-ready overview of the Neuroscience portfolio,reporting,reporting-6
+Quick question: List adverse events reported in the Project Lambda clinical study,clinical,clinical-1
+Can you Show the clinical trial metadata for Project Eta,clinical,clinical-5
+What approvals are required before sharing Project Beta data externally?,compliance,compliance-3
+What is the enrollment status of the Phase I trial for Project Eta?,clinical,clinical-0
+Quick question: What were the key results of the protein degradation assay in Project Zeta?,rd_research,rd_research-3
+Retrieve evidence supporting the research summary for Project Phi,rd_research,rd_research-5
+Quick question: How many patients completed the Project Omicron trial?,clinical,clinical-4
+Please How many patients completed the Project Tau trial?,clinical,clinical-4
+Explain the major cost drivers in Discovery Biology,finance,finance-3
+Can you Is the vendor contract for Project Alpha compliant with the financial policy?,compliance,compliance-2
+Can you Identify projects exceeding their allocated budgets,finance,finance-2
+Quick question: Which audit findings are open for Discovery Biology?,compliance,compliance-5
+Retrieve evidence supporting the research summary for Project Omicron,rd_research,rd_research-5
+Show vendor invoices for Project Omega in July,finance,finance-5
+Can you How many patients completed the Project Theta trial?,clinical,clinical-4
+I need to know: Create an executive summary for Project Gamma,reporting,reporting-1
+What does the policy say about consultant expenses in Clinical Operations?,compliance,compliance-6
+Summarize the research findings of Project Beta,rd_research,rd_research-0
+Please Is the vendor contract for Project Omega compliant with the financial policy?,compliance,compliance-2
+Please Show vendor invoices for Project Tau in May,finance,finance-5
+Quick question: How many patients completed the Project Omega trial?,clinical,clinical-4
+Compare R&D expenditure across departments,finance,finance-4
+What is the budget variance for Project Kappa?,finance,finance-1
+Quick question: When is the next interim analysis for the Phase I study?,clinical,clinical-6
+Can you What is the scientific hypothesis behind Project Lambda?,rd_research,rd_research-6
+Quick question: Retrieve evidence supporting the research summary for Project Iota,rd_research,rd_research-5
+Which inclusion criteria are used in the Neuroscience trial?,clinical,clinical-7
+Which inclusion criteria are used in the Neuroscience trial?,clinical,clinical-7
+Build a budget versus actual summary for Translational Medicine,reporting,reporting-3
+What were the key results of the mRNA vaccines assay in Project Omicron?,rd_research,rd_research-3
+Combine R&D and finance information to produce project intelligence for Project Phi,reporting,reporting-4
+Can you List drug development reports for Project Zeta,rd_research,rd_research-7
+Which trial sites are recruiting patients for Project Theta?,clinical,clinical-2
+Can you Build a budget versus actual summary for Discovery Biology,reporting,reporting-3
+Can you Compare findings across biomarkers research papers,rd_research,rd_research-2
+Quick question: What is the primary endpoint of the Immunology study?,clinical,clinical-3
+Retrieve evidence supporting the research summary for Project Sigma,rd_research,rd_research-5
+Quick question: How many patients completed the Project Phi trial?,clinical,clinical-4
+Is the vendor contract for Project Sigma compliant with the financial policy?,compliance,compliance-2
+I need to know: Show the clinical trial metadata for Project Zeta,clinical,clinical-5
+Please Retrieve evidence supporting the research summary for Project Omicron,rd_research,rd_research-5
+I need to know: Draft a one-page status report for Project Epsilon,reporting,reporting-5
+Retrieve evidence supporting the research summary for Project Beta,rd_research,rd_research-5
+Identify projects exceeding their allocated budgets,finance,finance-2
+What is the scientific hypothesis behind Project Omicron?,rd_research,rd_research-6
+Please Find research documents related to kinase inhibitors,rd_research,rd_research-1
+Please Show vendor invoices for Project Delta in June,finance,finance-5
+List drug development reports for Project Eta,rd_research,rd_research-7
+Which inclusion criteria are used in the Respiratory trial?,clinical,clinical-7
+Identify anomalies in project expenditure for Project Theta,finance,finance-8
+What is the scientific hypothesis behind Project Theta?,rd_research,rd_research-6
+Generate a monthly financial report for June,reporting,reporting-0
+Can you Retrieve evidence supporting the research summary for Project Kappa,rd_research,rd_research-5
+Quick question: What is the scientific hypothesis behind Project Sigma?,rd_research,rd_research-6
+Can you Summarize the research findings of Project Omicron,rd_research,rd_research-0
+Which regulatory guidelines apply to Vaccines trials?,compliance,compliance-0
+Quick question: Identify projects exceeding their allocated budgets,finance,finance-2
+Compare findings across cell therapy research papers,rd_research,rd_research-2
+Quick question: Does Project Gamma follow good clinical practice for biomarkers?,compliance,compliance-1
+Can you Is the vendor contract for Project Theta compliant with the financial policy?,compliance,compliance-2
+List adverse events reported in the Project Sigma clinical study,clinical,clinical-1
+Retrieve evidence supporting the research summary for Project Tau,rd_research,rd_research-5
+Which audit findings are open for Discovery Biology?,compliance,compliance-5
+List adverse events reported in the Project Gamma clinical study,clinical,clinical-1
+Can you What is the enrollment status of the Phase I trial for Project Theta?,clinical,clinical-0
+What is the budget variance for Project Sigma?,finance,finance-1
+Combine R&D and finance information to produce project intelligence for Project Omega,reporting,reporting-4
+Please Retrieve evidence supporting the research summary for Project Delta,rd_research,rd_research-5
+Produce a slide-ready overview of the Immunology portfolio,reporting,reporting-6
+Can you Check data privacy requirements for Project Beta trial data,compliance,compliance-4
+List drug development reports for Project Iota,rd_research,rd_research-7
+Find research documents related to toxicology,rd_research,rd_research-1
+Show purchase orders raised by Translational Medicine,finance,finance-7
+I need to know: Which laboratory reports mention biomarkers?,rd_research,rd_research-4
+Build a budget versus actual summary for Regulatory Affairs,reporting,reporting-3
+Compare findings across toxicology research papers,rd_research,rd_research-2
+Which inclusion criteria are used in the Vaccines trial?,clinical,clinical-7
+Quick question: What approvals are required before sharing Project Lambda data externally?,compliance,compliance-3
+Show vendor invoices for Project Epsilon in September,finance,finance-5
+Can you Summarize the research findings of Project Zeta,rd_research,rd_research-0
+Please What is the budget variance for Project Zeta?,finance,finance-1
+Identify anomalies in project expenditure for Project Lambda,finance,finance-8
+Can you Identify anomalies in project expenditure for Project Iota,finance,finance-8
+Is the vendor contract for Project Iota compliant with the financial policy?,compliance,compliance-2
+Quick question: Combine R&D and finance information to produce project intelligence for Project Tau,reporting,reporting-4
+Show the clinical trial metadata for Project Zeta,clinical,clinical-5
+I need to know: Compare findings across kinase inhibitors research papers,rd_research,rd_research-2
+Please Explain the major cost drivers in Regulatory Affairs,finance,finance-3
+Explain the major cost drivers in Regulatory Affairs,finance,finance-3
+Build a budget versus actual summary for Discovery Biology,reporting,reporting-3
+Identify anomalies in project expenditure for Project Alpha,finance,finance-8
+Which trial sites are recruiting patients for Project Iota?,clinical,clinical-2
+Compare R&D expenditure across departments,finance,finance-4
+Can you Does Project Delta follow good clinical practice for monoclonal antibodies?,compliance,compliance-1
+Explain the major cost drivers in Discovery Biology,finance,finance-3
+Can you What is the current budget for Project Omicron?,finance,finance-0
+Summarize the research findings of Project Beta,rd_research,rd_research-0
+Build a budget versus actual summary for Regulatory Affairs,reporting,reporting-3
+What is the forecast spend for Project Gamma this quarter?,finance,finance-6
+I need to know: Generate a monthly financial report for March,reporting,reporting-0
+When is the next interim analysis for the Phase III study?,clinical,clinical-6
+What were the key results of the kinase inhibitors assay in Project Tau?,rd_research,rd_research-3
+Compare findings across kinase inhibitors research papers,rd_research,rd_research-2
+I need to know: Which audit findings are open for Clinical Operations?,compliance,compliance-5
+Which trial sites are recruiting patients for Project Zeta?,clinical,clinical-2
+What is the primary endpoint of the Immunology study?,clinical,clinical-3
+Please When is the next interim analysis for the Phase I study?,clinical,clinical-6
+When is the next interim analysis for the Phase II study?,clinical,clinical-6
+Quick question: What is the budget variance for Project Omega?,finance,finance-1
+What is the primary endpoint of the Immunology study?,clinical,clinical-3
+Please Summarize the research findings of Project Lambda,rd_research,rd_research-0
+Quick question: List drug development reports for Project Sigma,rd_research,rd_research-7
+When is the next interim analysis for the Phase III study?,clinical,clinical-6
+Identify projects exceeding their allocated budgets,finance,finance-2
+Quick question: Combine R&D and finance information to produce project intelligence for Project Delta,reporting,reporting-4
+Can you What is the enrollment status of the Phase III trial for Project Epsilon?,clinical,clinical-0
+What is the forecast spend for Project Omicron this quarter?,finance,finance-6
+Quick question: Is the vendor contract for Project Epsilon compliant with the financial policy?,compliance,compliance-2
+Quick question: Identify anomalies in project expenditure for Project Zeta,finance,finance-8
+Quick question: Show purchase orders raised by Regulatory Affairs,finance,finance-7
+Can you What is the forecast spend for Project Lambda this quarter?,finance,finance-6
+Quick question: Show purchase orders raised by Translational Medicine,finance,finance-7
+List drug development reports for Project Omega,rd_research,rd_research-7
+I need to know: Which regulatory guidelines apply to Neuroscience trials?,compliance,compliance-0
+Check data privacy requirements for Project Beta trial data,compliance,compliance-4
+Create an executive summary for Project Gamma,reporting,reporting-1
+Quick question: What approvals are required before sharing Project Zeta data externally?,compliance,compliance-3
+Explain the major cost drivers in Regulatory Affairs,finance,finance-3
+Quick question: What is the scientific hypothesis behind Project Zeta?,rd_research,rd_research-6
+Please List adverse events reported in the Project Iota clinical study,clinical,clinical-1
+Quick question: Combine R&D and finance information to produce project intelligence for Project Omicron,reporting,reporting-4
+Quick question: Build a budget versus actual summary for Regulatory Affairs,reporting,reporting-3
+Does Project Beta follow good clinical practice for biomarkers?,compliance,compliance-1
+Can you Which inclusion criteria are used in the Vaccines trial?,clinical,clinical-7
+What is the current budget for Project Zeta?,finance,finance-0
+Compare findings across toxicology research papers,rd_research,rd_research-2
+Please Which laboratory reports mention pharmacokinetics?,rd_research,rd_research-4
+Build a budget versus actual summary for Clinical Operations,reporting,reporting-3
+Quick question: Identify anomalies in project expenditure for Project Phi,finance,finance-8
+Can you Which inclusion criteria are used in the Immunology trial?,clinical,clinical-7
+Which laboratory reports mention pharmacokinetics?,rd_research,rd_research-4
+Quick question: Which laboratory reports mention biomarkers?,rd_research,rd_research-4
+What is the current budget for Project Eta?,finance,finance-0
+I need to know: What is the budget variance for Project Theta?,finance,finance-1
+What is the current budget for Project Kappa?,finance,finance-0
+Please What were the key results of the mRNA vaccines assay in Project Sigma?,rd_research,rd_research-3
+Please Draft a one-page status report for Project Kappa,reporting,reporting-5
+What were the key results of the toxicology assay in Project Eta?,rd_research,rd_research-3
+Can you Show the clinical trial metadata for Project Omicron,clinical,clinical-5
+Produce a slide-ready overview of the Respiratory portfolio,reporting,reporting-6
+I need to know: Combine R&D and finance information to produce project intelligence for Project Delta,reporting,reporting-4
+Combine R&D and finance information to produce project intelligence for Project Epsilon,reporting,reporting-4
+Please Show purchase orders raised by Regulatory Affairs,finance,finance-7
+Is the vendor contract for Project Epsilon compliant with the financial policy?,compliance,compliance-2
+Please Show purchase orders raised by Clinical Operations,finance,finance-7
+Can you What were the key results of the mRNA vaccines assay in Project Beta?,rd_research,rd_research-3
+Quick question: Summarize the research findings of Project Delta,rd_research,rd_research-0
+Which inclusion criteria are used in the Immunology trial?,clinical,clinical-7
+Can you Compare R&D expenditure across departments,finance,finance-4
+Please Find research documents related to kinase inhibitors,rd_research,rd_research-1
+Find research documents related to toxicology,rd_research,rd_research-1
+Please Show the clinical trial metadata for Project Phi,clinical,clinical-5
+What is the scientific hypothesis behind Project Phi?,rd_research,rd_research-6
+Please Which regulatory guidelines apply to Vaccines trials?,compliance,compliance-0
+Prepare a quarterly R&D portfolio report,reporting,reporting-2
+I need to know: Show purchase orders raised by Translational Medicine,finance,finance-7
+Check data privacy requirements for Project Phi trial data,compliance,compliance-4
+Which laboratory reports mention toxicology?,rd_research,rd_research-4
+I need to know: What is the budget variance for Project Sigma?,finance,finance-1
+List drug development reports for Project Tau,rd_research,rd_research-7
+What is the budget variance for Project Phi?,finance,finance-1
+Quick question: What is the current budget for Project Theta?,finance,finance-0
+Which audit findings are open for Clinical Operations?,compliance,compliance-5
+Quick question: Prepare a quarterly R&D portfolio report,reporting,reporting-2
+Build a budget versus actual summary for Discovery Biology,reporting,reporting-3
+I need to know: List drug development reports for Project Alpha,rd_research,rd_research-7
+Which inclusion criteria are used in the Neuroscience trial?,clinical,clinical-7
+I need to know: Is the vendor contract for Project Epsilon compliant with the financial policy?,compliance,compliance-2
+Which audit findings are open for Discovery Biology?,compliance,compliance-5
+I need to know: Draft a one-page status report for Project Gamma,reporting,reporting-5
+Does Project Eta follow good clinical practice for kinase inhibitors?,compliance,compliance-1
+Please Which inclusion criteria are used in the Neuroscience trial?,clinical,clinical-7
+Draft a one-page status report for Project Epsilon,reporting,reporting-5
+Which trial sites are recruiting patients for Project Iota?,clinical,clinical-2
+What is the forecast spend for Project Sigma this quarter?,finance,finance-6
+Quick question: Show the clinical trial metadata for Project Epsilon,clinical,clinical-5
+Show purchase orders raised by Discovery Biology,finance,finance-7
+Quick question: Summarize the research findings of Project Sigma,rd_research,rd_research-0
+Quick question: Summarize the research findings of Project Zeta,rd_research,rd_research-0
+Please Create an executive summary for Project Sigma,reporting,reporting-1
+Please Which trial sites are recruiting patients for Project Zeta?,clinical,clinical-2
+I need to know: Show vendor invoices for Project Epsilon in October,finance,finance-5
+Check data privacy requirements for Project Zeta trial data,compliance,compliance-4
+Generate a monthly financial report for February,reporting,reporting-0
+Compare R&D expenditure across departments,finance,finance-4
+Can you Which inclusion criteria are used in the Respiratory trial?,clinical,clinical-7
+What is the enrollment status of the Phase III trial for Project Theta?,clinical,clinical-0
+Quick question: List drug development reports for Project Sigma,rd_research,rd_research-7
+What is the primary endpoint of the Vaccines study?,clinical,clinical-3
+Please Compare R&D expenditure across departments,finance,finance-4
+How many patients completed the Project Beta trial?,clinical,clinical-4
+Show purchase orders raised by Translational Medicine,finance,finance-7
+Please Summarize the research findings of Project Omega,rd_research,rd_research-0
+Quick question: List adverse events reported in the Project Alpha clinical study,clinical,clinical-1
+I need to know: Summarize the research findings of Project Eta,rd_research,rd_research-0
+When is the next interim analysis for the Phase II study?,clinical,clinical-6
+Can you What is the enrollment status of the Phase I trial for Project Tau?,clinical,clinical-0
+Does Project Alpha follow good clinical practice for kinase inhibitors?,compliance,compliance-1
+Create an executive summary for Project Zeta,reporting,reporting-1
+Please Produce a slide-ready overview of the Neuroscience portfolio,reporting,reporting-6
+Generate a monthly financial report for August,reporting,reporting-0
+I need to know: Show the clinical trial metadata for Project Gamma,clinical,clinical-5
+What is the budget variance for Project Delta?,finance,finance-1
+What is the forecast spend for Project Sigma this quarter?,finance,finance-6
+Prepare a quarterly R&D portfolio report,reporting,reporting-2
+I need to know: What is the enrollment status of the Phase III trial for Project Omega?,clinical,clinical-0
+Quick question: Identify anomalies in project expenditure for Project Sigma,finance,finance-8
+Can you What were the key results of the monoclonal antibodies assay in Project Lambda?,rd_research,rd_research-3
+Show vendor invoices for Project Iota in June,finance,finance-5
+Compare findings across kinase inhibitors research papers,rd_research,rd_research-2
+I need to know: Check data privacy requirements for Project Delta trial data,compliance,compliance-4
+Quick question: What is the primary endpoint of the Neuroscience study?,clinical,clinical-3
+Quick question: What does the policy say about consultant expenses in Discovery Biology?,compliance,compliance-6
+What is the budget variance for Project Epsilon?,finance,finance-1
+What is the scientific hypothesis behind Project Delta?,rd_research,rd_research-6
+What were the key results of the protein degradation assay in Project Epsilon?,rd_research,rd_research-3
+Quick question: What approvals are required before sharing Project Iota data externally?,compliance,compliance-3
+Please What is the budget variance for Project Theta?,finance,finance-1
+Please List drug development reports for Project Omicron,rd_research,rd_research-7
+Which trial sites are recruiting patients for Project Tau?,clinical,clinical-2
+Quick question: List adverse events reported in the Project Alpha clinical study,clinical,clinical-1
+Explain the major cost drivers in Discovery Biology,finance,finance-3
+Which laboratory reports mention kinase inhibitors?,rd_research,rd_research-4
+Quick question: What does the policy say about consultant expenses in Discovery Biology?,compliance,compliance-6
+Compare R&D expenditure across departments,finance,finance-4
+Please Show vendor invoices for Project Gamma in December,finance,finance-5
+Draft a one-page status report for Project Epsilon,reporting,reporting-5
+Retrieve evidence supporting the research summary for Project Theta,rd_research,rd_research-5
+Can you Which laboratory reports mention mRNA vaccines?,rd_research,rd_research-4
+Identify projects exceeding their allocated budgets,finance,finance-2
+Which audit findings are open for Translational Medicine?,compliance,compliance-5
+Please Compare findings across protein degradation research papers,rd_research,rd_research-2
+Please Does Project Omicron follow good clinical practice for protein degradation?,compliance,compliance-1
+Can you Build a budget versus actual summary for Clinical Operations,reporting,reporting-3
+When is the next interim analysis for the Phase II study?,clinical,clinical-6
+Which trial sites are recruiting patients for Project Delta?,clinical,clinical-2
+Find research documents related to protein degradation,rd_research,rd_research-1
+Show the clinical trial metadata for Project Delta,clinical,clinical-5
+List drug development reports for Project Alpha,rd_research,rd_research-7
+Please Produce a slide-ready overview of the Vaccines portfolio,reporting,reporting-6
+Quick question: Generate a monthly financial report for January,reporting,reporting-0
+What approvals are required before sharing Project Epsilon data externally?,compliance,compliance-3
+Please Which trial sites are recruiting patients for Project Beta?,clinical,clinical-2
+What is the budget variance for Project Gamma?,finance,finance-1
+Can you What does the policy say about consultant expenses in Discovery Biology?,compliance,compliance-6
+Please How many patients completed the Project Beta trial?,clinical,clinical-4
+Show the clinical trial metadata for Project Omega,clinical,clinical-5
+Draft a one-page status report for Project Omega,reporting,reporting-5
+Retrieve evidence supporting the research summary for Project Zeta,rd_research,rd_research-5
+Can you Which laboratory reports mention kinase inhibitors?,rd_research,rd_research-4
+Can you Which audit findings are open for Discovery Biology?,compliance,compliance-5
+Compare findings across kinase inhibitors research papers,rd_research,rd_research-2
+When is the next interim analysis for the Phase I study?,clinical,clinical-6
+Quick question: Combine R&D and finance information to produce project intelligence for Project Omega,reporting,reporting-4
+Quick question: Retrieve evidence supporting the research summary for Project Iota,rd_research,rd_research-5
+Identify projects exceeding their allocated budgets,finance,finance-2
+Which inclusion criteria are used in the Respiratory trial?,clinical,clinical-7
+Can you Is the vendor contract for Project Tau compliant with the financial policy?,compliance,compliance-2
+Can you How many patients completed the Project Delta trial?,clinical,clinical-4
+Please Summarize the research findings of Project Iota,rd_research,rd_research-0
+Quick question: What does the policy say about consultant expenses in Clinical Operations?,compliance,compliance-6
+Can you Build a budget versus actual summary for Clinical Operations,reporting,reporting-3
+Can you What does the policy say about consultant expenses in Regulatory Affairs?,compliance,compliance-6
+What is the current budget for Project Zeta?,finance,finance-0
+Show vendor invoices for Project Iota in May,finance,finance-5
+Identify anomalies in project expenditure for Project Alpha,finance,finance-8
+Find research documents related to mRNA vaccines,rd_research,rd_research-1
+Quick question: List drug development reports for Project Omega,rd_research,rd_research-7
+Quick question: List adverse events reported in the Project Phi clinical study,clinical,clinical-1
+Generate a monthly financial report for March,reporting,reporting-0
+Does Project Alpha follow good clinical practice for kinase inhibitors?,compliance,compliance-1
+Can you Check data privacy requirements for Project Sigma trial data,compliance,compliance-4
+Create an executive summary for Project Epsilon,reporting,reporting-1
+What is the scientific hypothesis behind Project Eta?,rd_research,rd_research-6
+What is the primary endpoint of the Oncology study?,clinical,clinical-3
+I need to know: Show purchase orders raised by Translational Medicine,finance,finance-7
+Please What is the forecast spend for Project Lambda this quarter?,finance,finance-6
+Prepare a quarterly R&D portfolio report,reporting,reporting-2
+Please Summarize the research findings of Project Beta,rd_research,rd_research-0
+Can you Retrieve evidence supporting the research summary for Project Epsilon,rd_research,rd_research-5
+How many patients completed the Project Epsilon trial?,clinical,clinical-4
+I need to know: Which trial sites are recruiting patients for Project Delta?,clinical,clinical-2
+I need to know: Prepare a quarterly R&D portfolio report,reporting,reporting-2
+Please Draft a one-page status report for Project Theta,reporting,reporting-5
+Can you List drug development reports for Project Theta,rd_research,rd_research-7
+I need to know: Which laboratory reports mention toxicology?,rd_research,rd_research-4
+Can you Identify anomalies in project expenditure for Project Phi,finance,finance-8
+List drug development reports for Project Epsilon,rd_research,rd_research-7
+I need to know: How many patients completed the Project Gamma trial?,clinical,clinical-4
+I need to know: Check data privacy requirements for Project Tau trial data,compliance,compliance-4
+I need to know: Is the vendor contract for Project Kappa compliant with the financial policy?,compliance,compliance-2
+What approvals are required before sharing Project Tau data externally?,compliance,compliance-3
+Can you Does Project Iota follow good clinical practice for toxicology?,compliance,compliance-1
+Quick question: What does the policy say about consultant expenses in Clinical Operations?,compliance,compliance-6
+Quick question: Compare R&D expenditure across departments,finance,finance-4
+Can you Produce a slide-ready overview of the Neuroscience portfolio,reporting,reporting-6
+Find research documents related to pharmacokinetics,rd_research,rd_research-1
+I need to know: Build a budget versus actual summary for Discovery Biology,reporting,reporting-3
+What is the scientific hypothesis behind Project Eta?,rd_research,rd_research-6
+Please Generate a monthly financial report for January,reporting,reporting-0
+Quick question: What is the scientific hypothesis behind Project Omega?,rd_research,rd_research-6
+Summarize the research findings of Project Iota,rd_research,rd_research-0
+Compare R&D expenditure across departments,finance,finance-4
+Can you Find research documents related to mRNA vaccines,rd_research,rd_research-1
+Please Draft a one-page status report for Project Sigma,reporting,reporting-5
+Generate a monthly financial report for March,reporting,reporting-0
+Can you Compare R&D expenditure across departments,finance,finance-4
+Quick question: Does Project Beta follow good clinical practice for toxicology?,compliance,compliance-1
+Can you Explain the major cost drivers in Discovery Biology,finance,finance-3
+What is the primary endpoint of the Vaccines study?,clinical,clinical-3
+Can you Prepare a quarterly R&D portfolio report,reporting,reporting-2
+Please Which regulatory guidelines apply to Vaccines trials?,compliance,compliance-0
+List adverse events reported in the Project Zeta clinical study,clinical,clinical-1
+Find research documents related to pharmacokinetics,rd_research,rd_research-1
+I need to know: Prepare a quarterly R&D portfolio report,reporting,reporting-2
+Please What is the budget variance for Project Epsilon?,finance,finance-1
+Quick question: Draft a one-page status report for Project Beta,reporting,reporting-5
+I need to know: When is the next interim analysis for the Phase II study?,clinical,clinical-6
+List adverse events reported in the Project Zeta clinical study,clinical,clinical-1
+Can you Find research documents related to cell therapy,rd_research,rd_research-1
+Quick question: Draft a one-page status report for Project Theta,reporting,reporting-5
+I need to know: When is the next interim analysis for the Phase III study?,clinical,clinical-6
+Identify projects exceeding their allocated budgets,finance,finance-2
+I need to know: Draft a one-page status report for Project Omega,reporting,reporting-5
+Create an executive summary for Project Phi,reporting,reporting-1
+I need to know: What approvals are required before sharing Project Gamma data externally?,compliance,compliance-3
+Please List drug development reports for Project Beta,rd_research,rd_research-7
+Create an executive summary for Project Iota,reporting,reporting-1
+I need to know: Create an executive summary for Project Iota,reporting,reporting-1
+Compare R&D expenditure across departments,finance,finance-4
+I need to know: Draft a one-page status report for Project Alpha,reporting,reporting-5
+Can you Generate a monthly financial report for October,reporting,reporting-0
+Can you Show purchase orders raised by Translational Medicine,finance,finance-7
+Draft a one-page status report for Project Beta,reporting,reporting-5
+I need to know: What is the scientific hypothesis behind Project Kappa?,rd_research,rd_research-6
+Can you Is the vendor contract for Project Delta compliant with the financial policy?,compliance,compliance-2
+Can you What is the scientific hypothesis behind Project Sigma?,rd_research,rd_research-6
+Does Project Epsilon follow good clinical practice for mRNA vaccines?,compliance,compliance-1
+What approvals are required before sharing Project Lambda data externally?,compliance,compliance-3
+Check data privacy requirements for Project Epsilon trial data,compliance,compliance-4
+Which laboratory reports mention mRNA vaccines?,rd_research,rd_research-4
+I need to know: List adverse events reported in the Project Iota clinical study,clinical,clinical-1
+Quick question: What approvals are required before sharing Project Kappa data externally?,compliance,compliance-3
+Which laboratory reports mention cell therapy?,rd_research,rd_research-4
+Please What is the current budget for Project Theta?,finance,finance-0
+What is the current budget for Project Eta?,finance,finance-0
+Can you Check data privacy requirements for Project Theta trial data,compliance,compliance-4
+Please Show purchase orders raised by Discovery Biology,finance,finance-7
+I need to know: Which audit findings are open for Regulatory Affairs?,compliance,compliance-5
+I need to know: Which laboratory reports mention cell therapy?,rd_research,rd_research-4
+Quick question: Compare findings across biomarkers research papers,rd_research,rd_research-2
+Can you What is the scientific hypothesis behind Project Sigma?,rd_research,rd_research-6
+I need to know: What is the current budget for Project Tau?,finance,finance-0
+Can you Combine R&D and finance information to produce project intelligence for Project Omicron,reporting,reporting-4
+What is the enrollment status of the Phase I trial for Project Beta?,clinical,clinical-0
+Quick question: Does Project Delta follow good clinical practice for biomarkers?,compliance,compliance-1
+Generate a monthly financial report for January,reporting,reporting-0
+Quick question: Check data privacy requirements for Project Eta trial data,compliance,compliance-4
+Summarize the research findings of Project Iota,rd_research,rd_research-0
+Please What does the policy say about consultant expenses in Discovery Biology?,compliance,compliance-6
+Find research documents related to mRNA vaccines,rd_research,rd_research-1
+Can you Identify projects exceeding their allocated budgets,finance,finance-2
+Does Project Tau follow good clinical practice for cell therapy?,compliance,compliance-1
+Which trial sites are recruiting patients for Project Eta?,clinical,clinical-2
+Can you How many patients completed the Project Omega trial?,clinical,clinical-4
+Please Generate a monthly financial report for January,reporting,reporting-0
+Please What is the forecast spend for Project Tau this quarter?,finance,finance-6
+Identify anomalies in project expenditure for Project Sigma,finance,finance-8
+I need to know: Is the vendor contract for Project Sigma compliant with the financial policy?,compliance,compliance-2
+Build a budget versus actual summary for Clinical Operations,reporting,reporting-3
+Which trial sites are recruiting patients for Project Eta?,clinical,clinical-2
+Identify anomalies in project expenditure for Project Sigma,finance,finance-8
+Can you What is the primary endpoint of the Immunology study?,clinical,clinical-3
+Can you What is the current budget for Project Sigma?,finance,finance-0
+Please What is the scientific hypothesis behind Project Iota?,rd_research,rd_research-6
+Produce a slide-ready overview of the Immunology portfolio,reporting,reporting-6
+Please Which regulatory guidelines apply to Oncology trials?,compliance,compliance-0
+Quick question: Prepare a quarterly R&D portfolio report,reporting,reporting-2
+What is the forecast spend for Project Omicron this quarter?,finance,finance-6
+Please Create an executive summary for Project Omicron,reporting,reporting-1
+Can you Explain the major cost drivers in Translational Medicine,finance,finance-3
+Quick question: Retrieve evidence supporting the research summary for Project Zeta,rd_research,rd_research-5
+Please Retrieve evidence supporting the research summary for Project Tau,rd_research,rd_research-5
+Can you What approvals are required before sharing Project Tau data externally?,compliance,compliance-3
+Combine R&D and finance information to produce project intelligence for Project Lambda,reporting,reporting-4
+I need to know: What approvals are required before sharing Project Lambda data externally?,compliance,compliance-3
+I need to know: Does Project Iota follow good clinical practice for toxicology?,compliance,compliance-1
+Show the clinical trial metadata for Project Lambda,clinical,clinical-5
+Identify projects exceeding their allocated budgets,finance,finance-2
+Show the clinical trial metadata for Project Eta,clinical,clinical-5
+List drug development reports for Project Omicron,rd_research,rd_research-7
+Quick question: Which laboratory reports mention kinase inhibitors?,rd_research,rd_research-4
+Combine R&D and finance information to produce project intelligence for Project Theta,reporting,reporting-4
+Identify anomalies in project expenditure for Project Zeta,finance,finance-8
+Please Retrieve evidence supporting the research summary for Project Omicron,rd_research,rd_research-5
+Draft a one-page status report for Project Zeta,reporting,reporting-5
+List drug development reports for Project Iota,rd_research,rd_research-7
+Please Identify anomalies in project expenditure for Project Sigma,finance,finance-8
+What is the primary endpoint of the Neuroscience study?,clinical,clinical-3
+Quick question: What is the primary endpoint of the Vaccines study?,clinical,clinical-3
+What is the current budget for Project Sigma?,finance,finance-0
+I need to know: Which laboratory reports mention cell therapy?,rd_research,rd_research-4
+List drug development reports for Project Omicron,rd_research,rd_research-7
+I need to know: What is the enrollment status of the Phase II trial for Project Kappa?,clinical,clinical-0
+What is the budget variance for Project Tau?,finance,finance-1
+Please List adverse events reported in the Project Lambda clinical study,clinical,clinical-1
+What is the current budget for Project Tau?,finance,finance-0
+Quick question: Which audit findings are open for Clinical Operations?,compliance,compliance-5
+Check data privacy requirements for Project Phi trial data,compliance,compliance-4
+Please Check data privacy requirements for Project Omega trial data,compliance,compliance-4
+Quick question: Prepare a quarterly R&D portfolio report,reporting,reporting-2
+Retrieve evidence supporting the research summary for Project Phi,rd_research,rd_research-5
+Which regulatory guidelines apply to Neuroscience trials?,compliance,compliance-0
+Please What is the current budget for Project Delta?,finance,finance-0
+Quick question: Which audit findings are open for Clinical Operations?,compliance,compliance-5
+Please Which audit findings are open for Discovery Biology?,compliance,compliance-5
+Please Build a budget versus actual summary for Translational Medicine,reporting,reporting-3
+Can you What is the enrollment status of the Phase I trial for Project Delta?,clinical,clinical-0
+Which regulatory guidelines apply to Oncology trials?,compliance,compliance-0
+Build a budget versus actual summary for Discovery Biology,reporting,reporting-3
+Please What does the policy say about consultant expenses in Translational Medicine?,compliance,compliance-6
+What does the policy say about consultant expenses in Discovery Biology?,compliance,compliance-6
+Quick question: Build a budget versus actual summary for Translational Medicine,reporting,reporting-3
+Identify anomalies in project expenditure for Project Phi,finance,finance-8
+Generate a monthly financial report for March,reporting,reporting-0
+Check data privacy requirements for Project Beta trial data,compliance,compliance-4
+Quick question: Which inclusion criteria are used in the Immunology trial?,clinical,clinical-7
+Draft a one-page status report for Project Epsilon,reporting,reporting-5
+Compare R&D expenditure across departments,finance,finance-4
+Which trial sites are recruiting patients for Project Sigma?,clinical,clinical-2
+Please What does the policy say about consultant expenses in Discovery Biology?,compliance,compliance-6
+What is the budget variance for Project Gamma?,finance,finance-1
+Explain the major cost drivers in Translational Medicine,finance,finance-3
+Which laboratory reports mention toxicology?,rd_research,rd_research-4
+Is the vendor contract for Project Beta compliant with the financial policy?,compliance,compliance-2
+Can you List adverse events reported in the Project Iota clinical study,clinical,clinical-1
+Create an executive summary for Project Epsilon,reporting,reporting-1
+Identify anomalies in project expenditure for Project Eta,finance,finance-8
+Quick question: Does Project Beta follow good clinical practice for mRNA vaccines?,compliance,compliance-1
+When is the next interim analysis for the Phase II study?,clinical,clinical-6
+Produce a slide-ready overview of the Neuroscience portfolio,reporting,reporting-6
+Build a budget versus actual summary for Translational Medicine,reporting,reporting-3
+Can you List adverse events reported in the Project Phi clinical study,clinical,clinical-1
+Please Generate a monthly financial report for April,reporting,reporting-0
+Is the vendor contract for Project Sigma compliant with the financial policy?,compliance,compliance-2
+Can you How many patients completed the Project Delta trial?,clinical,clinical-4
+I need to know: Which regulatory guidelines apply to Respiratory trials?,compliance,compliance-0
+Can you What is the current budget for Project Epsilon?,finance,finance-0
+Prepare a quarterly R&D portfolio report,reporting,reporting-2
+Quick question: What approvals are required before sharing Project Delta data externally?,compliance,compliance-3
+I need to know: When is the next interim analysis for the Phase II study?,clinical,clinical-6
+Can you Which trial sites are recruiting patients for Project Alpha?,clinical,clinical-2
+Quick question: Check data privacy requirements for Project Theta trial data,compliance,compliance-4
+Please Which regulatory guidelines apply to Oncology trials?,compliance,compliance-0
+I need to know: Which regulatory guidelines apply to Neuroscience trials?,compliance,compliance-0
+Can you What is the primary endpoint of the Immunology study?,clinical,clinical-3
+Which inclusion criteria are used in the Oncology trial?,clinical,clinical-7
+I need to know: Which inclusion criteria are used in the Vaccines trial?,clinical,clinical-7
+What is the enrollment status of the Phase I trial for Project Phi?,clinical,clinical-0
+Draft a one-page status report for Project Iota,reporting,reporting-5
+What does the policy say about consultant expenses in Translational Medicine?,compliance,compliance-6
+Please Identify projects exceeding their allocated budgets,finance,finance-2
+Please Show the clinical trial metadata for Project Epsilon,clinical,clinical-5
+Can you Compare R&D expenditure across departments,finance,finance-4
+Please Which regulatory guidelines apply to Respiratory trials?,compliance,compliance-0
+Produce a slide-ready overview of the Oncology portfolio,reporting,reporting-6
+Combine R&D and finance information to produce project intelligence for Project Beta,reporting,reporting-4
+Build a budget versus actual summary for Clinical Operations,reporting,reporting-3
+Please Identify anomalies in project expenditure for Project Phi,finance,finance-8
+Create an executive summary for Project Gamma,reporting,reporting-1
+Can you Which regulatory guidelines apply to Vaccines trials?,compliance,compliance-0
+Create an executive summary for Project Omega,reporting,reporting-1
+What is the forecast spend for Project Eta this quarter?,finance,finance-6
+I need to know: Draft a one-page status report for Project Delta,reporting,reporting-5
+Show purchase orders raised by Discovery Biology,finance,finance-7
+Quick question: What were the key results of the toxicology assay in Project Sigma?,rd_research,rd_research-3
+List adverse events reported in the Project Gamma clinical study,clinical,clinical-1
+Is the vendor contract for Project Omicron compliant with the financial policy?,compliance,compliance-2
+Please What is the scientific hypothesis behind Project Epsilon?,rd_research,rd_research-6
+Can you Compare R&D expenditure across departments,finance,finance-4
+Please Find research documents related to cell therapy,rd_research,rd_research-1
+Show vendor invoices for Project Alpha in July,finance,finance-5
+Can you What is the scientific hypothesis behind Project Eta?,rd_research,rd_research-6
+Can you Does Project Epsilon follow good clinical practice for mRNA vaccines?,compliance,compliance-1
+Prepare a quarterly R&D portfolio report,reporting,reporting-2
+Can you Create an executive summary for Project Gamma,reporting,reporting-1
+Please Create an executive summary for Project Phi,reporting,reporting-1
+Combine R&D and finance information to produce project intelligence for Project Tau,reporting,reporting-4
+Can you Check data privacy requirements for Project Eta trial data,compliance,compliance-4
+Can you What were the key results of the toxicology assay in Project Omicron?,rd_research,rd_research-3
+What is the forecast spend for Project Epsilon this quarter?,finance,finance-6
+List adverse events reported in the Project Omega clinical study,clinical,clinical-1
+Please Check data privacy requirements for Project Zeta trial data,compliance,compliance-4
+Please What is the forecast spend for Project Gamma this quarter?,finance,finance-6
+Is the vendor contract for Project Zeta compliant with the financial policy?,compliance,compliance-2
+Can you Identify projects exceeding their allocated budgets,finance,finance-2
+What is the forecast spend for Project Beta this quarter?,finance,finance-6
+Please Prepare a quarterly R&D portfolio report,reporting,reporting-2
+Quick question: What is the enrollment status of the Phase I trial for Project Phi?,clinical,clinical-0
+Which inclusion criteria are used in the Respiratory trial?,clinical,clinical-7
+What does the policy say about consultant expenses in Regulatory Affairs?,compliance,compliance-6
+Which inclusion criteria are used in the Vaccines trial?,clinical,clinical-7
+Can you Which audit findings are open for Discovery Biology?,compliance,compliance-5
+Create an executive summary for Project Omega,reporting,reporting-1
+What is the enrollment status of the Phase III trial for Project Theta?,clinical,clinical-0
+I need to know: Summarize the research findings of Project Iota,rd_research,rd_research-0
+Which audit findings are open for Discovery Biology?,compliance,compliance-5
+Can you Which regulatory guidelines apply to Immunology trials?,compliance,compliance-0
+Prepare a quarterly R&D portfolio report,reporting,reporting-2
+Identify anomalies in project expenditure for Project Beta,finance,finance-8
+I need to know: Check data privacy requirements for Project Omicron trial data,compliance,compliance-4
+Can you Show vendor invoices for Project Iota in July,finance,finance-5
+Please Check data privacy requirements for Project Eta trial data,compliance,compliance-4
+Is the vendor contract for Project Kappa compliant with the financial policy?,compliance,compliance-2
+I need to know: What were the key results of the toxicology assay in Project Eta?,rd_research,rd_research-3
+Quick question: Generate a monthly financial report for April,reporting,reporting-0
+Check data privacy requirements for Project Iota trial data,compliance,compliance-4
+What is the forecast spend for Project Phi this quarter?,finance,finance-6
+What is the current budget for Project Sigma?,finance,finance-0
+Quick question: Compare R&D expenditure across departments,finance,finance-4
+Quick question: Find research documents related to toxicology,rd_research,rd_research-1
+Please Find research documents related to mRNA vaccines,rd_research,rd_research-1
+I need to know: What does the policy say about consultant expenses in Clinical Operations?,compliance,compliance-6
+What is the enrollment status of the Phase I trial for Project Tau?,clinical,clinical-0
+Retrieve evidence supporting the research summary for Project Theta,rd_research,rd_research-5
+Find research documents related to pharmacokinetics,rd_research,rd_research-1
+Prepare a quarterly R&D portfolio report,reporting,reporting-2
+Quick question: List adverse events reported in the Project Sigma clinical study,clinical,clinical-1
+Explain the major cost drivers in Regulatory Affairs,finance,finance-3
+Which audit findings are open for Translational Medicine?,compliance,compliance-5
+I need to know: Which inclusion criteria are used in the Immunology trial?,clinical,clinical-7
+Can you What is the primary endpoint of the Neuroscience study?,clinical,clinical-3
+What is the current budget for Project Kappa?,finance,finance-0
+Does Project Eta follow good clinical practice for monoclonal antibodies?,compliance,compliance-1
+I need to know: Which inclusion criteria are used in the Oncology trial?,clinical,clinical-7
+Show purchase orders raised by Regulatory Affairs,finance,finance-7
+Explain the major cost drivers in Discovery Biology,finance,finance-3
+Please Retrieve evidence supporting the research summary for Project Kappa,rd_research,rd_research-5
+I need to know: Compare findings across kinase inhibitors research papers,rd_research,rd_research-2
+Identify projects exceeding their allocated budgets,finance,finance-2
+Please Which regulatory guidelines apply to Vaccines trials?,compliance,compliance-0
+Retrieve evidence supporting the research summary for Project Iota,rd_research,rd_research-5
+Produce a slide-ready overview of the Oncology portfolio,reporting,reporting-6
+Can you Compare R&D expenditure across departments,finance,finance-4
+Quick question: Create an executive summary for Project Omicron,reporting,reporting-1
+Can you Compare findings across mRNA vaccines research papers,rd_research,rd_research-2
+Generate a monthly financial report for March,reporting,reporting-0
+Quick question: Summarize the research findings of Project Lambda,rd_research,rd_research-0
+What is the scientific hypothesis behind Project Tau?,rd_research,rd_research-6
+Find research documents related to biomarkers,rd_research,rd_research-1
+Please Explain the major cost drivers in Translational Medicine,finance,finance-3
+Which inclusion criteria are used in the Oncology trial?,clinical,clinical-7
+List drug development reports for Project Tau,rd_research,rd_research-7
+Please Which audit findings are open for Clinical Operations?,compliance,compliance-5
+Please What is the enrollment status of the Phase I trial for Project Omicron?,clinical,clinical-0
+Quick question: What does the policy say about consultant expenses in Discovery Biology?,compliance,compliance-6
+Compare findings across toxicology research papers,rd_research,rd_research-2
+Show the clinical trial metadata for Project Delta,clinical,clinical-5
+I need to know: Check data privacy requirements for Project Iota trial data,compliance,compliance-4
+What approvals are required before sharing Project Gamma data externally?,compliance,compliance-3
+What approvals are required before sharing Project Alpha data externally?,compliance,compliance-3
+Can you What is the primary endpoint of the Immunology study?,clinical,clinical-3
+Can you What approvals are required before sharing Project Sigma data externally?,compliance,compliance-3
+Can you Which trial sites are recruiting patients for Project Kappa?,clinical,clinical-2
+Check data privacy requirements for Project Alpha trial data,compliance,compliance-4
+Identify projects exceeding their allocated budgets,finance,finance-2
+Can you Identify projects exceeding their allocated budgets,finance,finance-2
+Quick question: Produce a slide-ready overview of the Respiratory portfolio,reporting,reporting-6
+I need to know: Generate a monthly financial report for April,reporting,reporting-0
+Prepare a quarterly R&D portfolio report,reporting,reporting-2
+Please Which trial sites are recruiting patients for Project Tau?,clinical,clinical-2
+Quick question: What is the enrollment status of the Phase I trial for Project Tau?,clinical,clinical-0
+Quick question: What is the scientific hypothesis behind Project Lambda?,rd_research,rd_research-6
+I need to know: What is the forecast spend for Project Eta this quarter?,finance,finance-6
+Check data privacy requirements for Project Theta trial data,compliance,compliance-4
+I need to know: What is the current budget for Project Epsilon?,finance,finance-0
+I need to know: What approvals are required before sharing Project Sigma data externally?,compliance,compliance-3
+I need to know: Explain the major cost drivers in Translational Medicine,finance,finance-3
+Generate a monthly financial report for February,reporting,reporting-0
+Please Which audit findings are open for Translational Medicine?,compliance,compliance-5
+Quick question: Which laboratory reports mention pharmacokinetics?,rd_research,rd_research-4
+I need to know: What is the forecast spend for Project Omega this quarter?,finance,finance-6
+Please Which inclusion criteria are used in the Oncology trial?,clinical,clinical-7
+Quick question: Summarize the research findings of Project Omicron,rd_research,rd_research-0
+Combine R&D and finance information to produce project intelligence for Project Eta,reporting,reporting-4
+Produce a slide-ready overview of the Neuroscience portfolio,reporting,reporting-6
+Quick question: What is the forecast spend for Project Gamma this quarter?,finance,finance-6
+What were the key results of the kinase inhibitors assay in Project Iota?,rd_research,rd_research-3
+Please What is the enrollment status of the Phase II trial for Project Beta?,clinical,clinical-0
+Can you Find research documents related to pharmacokinetics,rd_research,rd_research-1
+What does the policy say about consultant expenses in Regulatory Affairs?,compliance,compliance-6
+Compare R&D expenditure across departments,finance,finance-4
+Can you What is the budget variance for Project Eta?,finance,finance-1
+Can you Identify projects exceeding their allocated budgets,finance,finance-2
+When is the next interim analysis for the Phase II study?,clinical,clinical-6
+Please What were the key results of the cell therapy assay in Project Epsilon?,rd_research,rd_research-3
+Can you Show the clinical trial metadata for Project Eta,clinical,clinical-5
+I need to know: Build a budget versus actual summary for Discovery Biology,reporting,reporting-3
+Can you What is the forecast spend for Project Omega this quarter?,finance,finance-6
+Quick question: Show the clinical trial metadata for Project Theta,clinical,clinical-5
+What does the policy say about consultant expenses in Clinical Operations?,compliance,compliance-6
+List adverse events reported in the Project Eta clinical study,clinical,clinical-1
+Can you Summarize the research findings of Project Sigma,rd_research,rd_research-0
+Quick question: How many patients completed the Project Sigma trial?,clinical,clinical-4
+I need to know: Identify anomalies in project expenditure for Project Lambda,finance,finance-8
+Please Which inclusion criteria are used in the Respiratory trial?,clinical,clinical-7
+Please Which trial sites are recruiting patients for Project Phi?,clinical,clinical-2
+I need to know: What is the scientific hypothesis behind Project Tau?,rd_research,rd_research-6
+I need to know: Create an executive summary for Project Gamma,reporting,reporting-1
+I need to know: Produce a slide-ready overview of the Respiratory portfolio,reporting,reporting-6
+Please Which regulatory guidelines apply to Neuroscience trials?,compliance,compliance-0
+Quick question: Generate a monthly financial report for February,reporting,reporting-0
+Explain the major cost drivers in Regulatory Affairs,finance,finance-3
+Can you Produce a slide-ready overview of the Vaccines portfolio,reporting,reporting-6
+Compare R&D expenditure across departments,finance,finance-4
+Create an executive summary for Project Phi,reporting,reporting-1
+I need to know: List adverse events reported in the Project Gamma clinical study,clinical,clinical-1
+Can you What is the forecast spend for Project Lambda this quarter?,finance,finance-6
+Please Build a budget versus actual summary for Clinical Operations,reporting,reporting-3
+Please What is the forecast spend for Project Gamma this quarter?,finance,finance-6
+Is the vendor contract for Project Delta compliant with the financial policy?,compliance,compliance-2
+List drug development reports for Project Phi,rd_research,rd_research-7
+I need to know: What does the policy say about consultant expenses in Discovery Biology?,compliance,compliance-6
+Can you Is the vendor contract for Project Alpha compliant with the financial policy?,compliance,compliance-2
+Quick question: Explain the major cost drivers in Regulatory Affairs,finance,finance-3
+I need to know: Is the vendor contract for Project Alpha compliant with the financial policy?,compliance,compliance-2
+Can you Compare R&D expenditure across departments,finance,finance-4
+Compare findings across monoclonal antibodies research papers,rd_research,rd_research-2
+Please Identify projects exceeding their allocated budgets,finance,finance-2
+Please What is the forecast spend for Project Omega this quarter?,finance,finance-6
+Quick question: Prepare a quarterly R&D portfolio report,reporting,reporting-2
+I need to know: Check data privacy requirements for Project Epsilon trial data,compliance,compliance-4
+Which trial sites are recruiting patients for Project Kappa?,clinical,clinical-2
+Summarize the research findings of Project Delta,rd_research,rd_research-0
+I need to know: How many patients completed the Project Eta trial?,clinical,clinical-4
+Please Identify projects exceeding their allocated budgets,finance,finance-2
+Quick question: What is the scientific hypothesis behind Project Alpha?,rd_research,rd_research-6
+I need to know: What is the primary endpoint of the Oncology study?,clinical,clinical-3
+Can you List drug development reports for Project Epsilon,rd_research,rd_research-7
+Quick question: Which inclusion criteria are used in the Oncology trial?,clinical,clinical-7
+Generate a monthly financial report for October,reporting,reporting-0
+Can you What is the current budget for Project Kappa?,finance,finance-0
+Explain the major cost drivers in Discovery Biology,finance,finance-3
+Can you Show the clinical trial metadata for Project Kappa,clinical,clinical-5
+I need to know: Which audit findings are open for Regulatory Affairs?,compliance,compliance-5
+How many patients completed the Project Theta trial?,clinical,clinical-4
+Does Project Gamma follow good clinical practice for cell therapy?,compliance,compliance-1
+Please Retrieve evidence supporting the research summary for Project Sigma,rd_research,rd_research-5
+Does Project Alpha follow good clinical practice for protein degradation?,compliance,compliance-1
+Prepare a quarterly R&D portfolio report,reporting,reporting-2
+What were the key results of the kinase inhibitors assay in Project Omega?,rd_research,rd_research-3
+I need to know: When is the next interim analysis for the Phase II study?,clinical,clinical-6
+Can you What were the key results of the cell therapy assay in Project Tau?,rd_research,rd_research-3
+Identify projects exceeding their allocated budgets,finance,finance-2
+Show the clinical trial metadata for Project Epsilon,clinical,clinical-5
+Can you What is the enrollment status of the Phase II trial for Project Theta?,clinical,clinical-0
+Identify projects exceeding their allocated budgets,finance,finance-2
+Which laboratory reports mention cell therapy?,rd_research,rd_research-4
+Can you Identify anomalies in project expenditure for Project Alpha,finance,finance-8
+Summarize the research findings of Project Omega,rd_research,rd_research-0
+What approvals are required before sharing Project Zeta data externally?,compliance,compliance-3
+I need to know: Compare findings across protein degradation research papers,rd_research,rd_research-2
+Which laboratory reports mention mRNA vaccines?,rd_research,rd_research-4
+Can you Which trial sites are recruiting patients for Project Gamma?,clinical,clinical-2
+Please Prepare a quarterly R&D portfolio report,reporting,reporting-2
+What is the budget variance for Project Phi?,finance,finance-1
+Which laboratory reports mention cell therapy?,rd_research,rd_research-4

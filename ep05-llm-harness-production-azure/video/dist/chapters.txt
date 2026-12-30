@@ -1,0 +1,29 @@
+00:00 Welcome
+00:23 Overview & Purpose
+01:25 Series Recap
+02:08 Business Use Case
+03:34 What is an LLM Harness?
+04:26 Harness Architecture
+05:19 Prompts & Context
+06:03 Resilience
+07:40 Rate Limits & Concurrency
+08:37 Harness Core
+09:18 Structured Output
+09:59 Tokens, Cost & Caching
+11:47 Streaming, Tracing & Evaluation
+12:43 Demo: Harness in Action
+13:32 Performance Engineering
+14:16 P95 vs P99 vs Average
+15:42 Optimisation Playbook
+17:14 Load Testing & Azure Monitor
+18:05 Scaling & High Availability
+19:00 GenAI Security
+20:32 Identity & Access
+21:16 Network & Data Protection
+22:05 Governance & Responsible AI
+22:59 Azure Production Architecture
+24:05 Deploy to Azure
+24:50 Production Readiness
+25:41 Summary
+26:29 Interview Questions
+28:08 Thanks for Watching

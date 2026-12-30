@@ -1,0 +1,7 @@
+tests/test_platform.py::test_budget_variance_is_computed PASSED          [ 16%]
+tests/test_platform.py::test_over_budget_uses_policy_threshold PASSED    [ 33%]
+tests/test_platform.py::test_research_search_filters_by_project PASSED   [ 50%]
+tests/test_platform.py::test_intent_routes_cross_domain_question PASSED  [ 66%]
+tests/test_platform.py::test_graph_interrupts_for_approval_then_resumes PASSED [ 83%]
+tests/test_platform.py::test_mcp_servers_over_stdio PASSED               [100%]
+============================== 6 passed in 2.39s ===============================

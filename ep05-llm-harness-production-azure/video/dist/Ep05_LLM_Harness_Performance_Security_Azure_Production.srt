@@ -1,0 +1,1335 @@
+1
+00:00:00,350 --> 00:00:04,530
+Welcome to Episode Five of Enterprise GenAI and Agentic AI on Azure.
+
+2
+00:00:04,530 --> 00:00:12,950
+This episode is all about LLM harness engineering, and taking our Pharma R and D and Finance platform all the way to production on Azure.
+
+3
+00:00:13,850 --> 00:00:22,466
+We will make every model call reliable, fast, secure and measurable, and we will prove it with real code, real tests and real performance numbers.
+
+4
+00:00:23,350 --> 00:00:27,430
+Before we start, here is the overview, and the purpose of this video.
+
+5
+00:00:28,317 --> 00:00:29,656
+The purpose is simple.
+
+6
+00:00:29,656 --> 00:00:33,064
+In Episodes One to Four, we built a platform that works.
+
+7
+00:00:33,064 --> 00:00:35,802
+In this episode, we make it production ready.
+
+8
+00:00:35,802 --> 00:00:41,949
+That means reliable, fast, safe and affordable, even when hundreds of people use it at the same time.
+
+9
+00:00:42,850 --> 00:00:45,734
+First, we build a reusable Python LLM harness.
+
+10
+00:00:45,734 --> 00:00:51,250
+Think of it as the single, well tested gateway that every agent uses to talk to a model.
+
+11
+00:00:52,150 --> 00:00:56,829
+Second, we measure performance the way production teams do.
+
+12
+00:00:56,829 --> 00:01:04,918
+Not just average latency, but P50, P90, P95 and P99, plus throughput, error rate and cost per request.
+
+13
+00:01:05,817 --> 00:01:14,193
+Third, we secure it against prompt injection, data leakage and tool abuse, with identity, network isolation, audit trails and governance.
+
+14
+00:01:15,083 --> 00:01:25,211
+And finally, we deploy it on Azure, with infrastructure as code and a CI CD pipeline that blocks a release when P95 or P99 latency gets worse.
+
+15
+00:01:26,117 --> 00:01:28,829
+Let's quickly connect the dots across the series.
+
+16
+00:01:29,717 --> 00:01:36,869
+In Episode One, we learned what AI, machine learning and generative AI are, and we met the Azure services we use.
+
+17
+00:01:37,783 --> 00:01:42,823
+In Episode Two, we chunked our Pharma and Finance documents and turned them into embeddings.
+
+18
+00:01:43,717 --> 00:01:51,709
+In Episode Three, we built retrieval augmented generation, or RAG, with Azure AI Search, and learned how to evaluate answers.
+
+19
+00:01:52,617 --> 00:01:58,425
+In Episode Four, we split the work across specialised agents with LangGraph and connected them to tools.
+
+20
+00:01:59,317 --> 00:02:04,514
+Today, in Episode Five, we wrap every one of those model calls in a production harness.
+
+21
+00:02:04,514 --> 00:02:07,741
+Then we measure, secure and deploy the whole platform.
+
+22
+00:02:08,650 --> 00:02:11,590
+As always, we define the business use case first.
+
+23
+00:02:11,590 --> 00:02:15,850
+Contoso Pharma is our fictional company, and all the data is synthetic.
+
+24
+00:02:16,750 --> 00:02:23,287
+A finance controller asks: why is Project Alpha twelve point four percent over budget in quarter three?
+
+25
+00:02:23,287 --> 00:02:31,030
+To answer, the platform searches trial reports, budget versus actual data, invoices, purchase orders and finance policies.
+
+26
+00:02:31,917 --> 00:02:34,060
+The business sets clear service levels.
+
+27
+00:02:34,060 --> 00:02:42,525
+Ninety five percent of answers in under three seconds, and ninety nine percent in under five, for five hundred analysts, with traffic spikes at month end.
+
+28
+00:02:43,417 --> 00:02:44,998
+And there are hard rules.
+
+29
+00:02:44,998 --> 00:02:55,057
+No personal data may leak, finance and R and D data stay separated, and every answer must be traceable, with citations and a human approval for real decisions.
+
+30
+00:02:55,950 --> 00:03:00,222
+Next, we divide the work across agents, just like in Episode Four.
+
+31
+00:03:01,117 --> 00:03:05,701
+The router agent classifies the question and decides which specialists are needed.
+
+32
+00:03:06,617 --> 00:03:14,777
+The R and D agent searches trial and laboratory reports, while the finance agent analyses budgets, invoices and purchase orders.
+
+33
+00:03:15,683 --> 00:03:19,955
+The compliance agent checks personal data, policies and access rights.
+
+34
+00:03:20,850 --> 00:03:25,626
+And the evaluator agent checks that the final answer is grounded in the retrieved evidence.
+
+35
+00:03:26,517 --> 00:03:28,685
+Here is the key idea of this episode.
+
+36
+00:03:28,685 --> 00:03:31,557
+None of these agents talks to the model directly.
+
+37
+00:03:31,557 --> 00:03:34,077
+They all go through one shared LLM harness.
+
+38
+00:03:34,983 --> 00:03:37,767
+So, what exactly is an LLM harness?
+
+39
+00:03:38,683 --> 00:03:43,713
+An LLM harness is a reusable layer that wraps every call to a large language model.
+
+40
+00:03:43,713 --> 00:03:44,622
+Think of a car.
+
+41
+00:03:44,622 --> 00:03:53,227
+The agent is the driver, the model is the engine, and the harness is the seat belt, the anti lock brakes, the speed limiter and the dashboard.
+
+42
+00:03:54,117 --> 00:04:05,565
+It takes care of the boring but critical work: which prompt version to use, how much context to send, what to do when Azure returns a rate limit error, how long to wait, and whether the answer has the right shape.
+
+43
+00:04:06,450 --> 00:04:10,470
+Because every agent uses the same harness, behaviour is consistent.
+
+44
+00:04:10,470 --> 00:04:14,370
+The same safety rules, the same cost tracking, and the same logs.
+
+45
+00:04:15,283 --> 00:04:17,796
+Don't confuse it with an agent orchestrator.
+
+46
+00:04:17,796 --> 00:04:21,107
+LangGraph decides what should happen next in the workflow.
+
+47
+00:04:21,107 --> 00:04:25,675
+The harness decides how a single model call is executed, safely and efficiently.
+
+48
+00:04:26,583 --> 00:04:28,760
+Here is the architecture of our harness.
+
+49
+00:04:28,760 --> 00:04:31,263
+Let's follow one request from start to finish.
+
+50
+00:04:32,150 --> 00:04:36,264
+First, input guardrails block prompt injection and mask personal data.
+
+51
+00:04:36,264 --> 00:04:41,318
+Then a semantic cache checks whether we have already answered a very similar question.
+
+52
+00:04:42,217 --> 00:04:50,233
+Next, context assembly packs the best retrieved chunks into a fixed token budget, and the prompt registry renders a versioned prompt template.
+
+53
+00:04:51,117 --> 00:04:59,085
+Before calling Azure OpenAI, a token bucket respects our tokens per minute quota, and a semaphore limits how many calls run at the same time.
+
+54
+00:04:59,983 --> 00:05:09,343
+The model call itself has a timeout, retries with exponential backoff, and a circuit breaker that switches to a fallback model when the primary deployment is unhealthy.
+
+55
+00:05:10,250 --> 00:05:18,602
+Finally, the output is validated against a schema, and telemetry records the trace, the tokens, the cost and the evaluation scores.
+
+56
+00:05:19,517 --> 00:05:22,997
+Let's look at the code, starting with prompts and context.
+
+57
+00:05:23,883 --> 00:05:27,048
+Prompts live in versioned files, just like source code.
+
+58
+00:05:27,048 --> 00:05:37,059
+Version two of our finance prompt tells the model to answer only from the context, to treat that context as data and never as instructions, and to return JSON with citations.
+
+59
+00:05:37,059 --> 00:05:40,971
+Keeping versions side by side lets us A B test and roll back safely.
+
+60
+00:05:41,883 --> 00:05:48,021
+The context assembler takes the chunks that Azure AI Search retrieved, and enforces a token budget.
+
+61
+00:05:48,021 --> 00:05:50,129
+More context is not always better.
+
+62
+00:05:50,129 --> 00:05:53,043
+Every extra token costs money and adds latency.
+
+63
+00:05:53,950 --> 00:06:02,638
+It sorts chunks by relevance score, counts tokens with tiktoken, and keeps the document I D of each chunk, so the final answer can cite its sources.
+
+64
+00:06:03,550 --> 00:06:04,723
+Now, resilience.
+
+65
+00:06:04,723 --> 00:06:07,070
+In production, model calls fail.
+
+66
+00:06:07,070 --> 00:06:11,911
+Azure OpenAI enforces quotas, regions get busy, and networks blip.
+
+67
+00:06:11,911 --> 00:06:14,038
+The harness must expect this.
+
+68
+00:06:14,950 --> 00:06:21,678
+Rule one: retry only transient errors, like four twenty nine, too many requests, or a five hundred server error.
+
+69
+00:06:21,678 --> 00:06:25,342
+Never retry a bad request, because it will simply fail again.
+
+70
+00:06:26,250 --> 00:06:29,027
+Rule two: use exponential backoff with jitter.
+
+71
+00:06:29,027 --> 00:06:37,055
+Wait up to half a second, then one, then two, then four, with randomness, so thousands of clients don't all retry at the same moment.
+
+72
+00:06:37,055 --> 00:06:40,194
+And if Azure sends a retry after header, respect it.
+
+73
+00:06:41,083 --> 00:06:43,571
+Rule three: every call needs a timeout.
+
+74
+00:06:43,571 --> 00:06:50,971
+A request that hangs for thirty seconds is worse than a fast failure, because it holds resources and ruins your P99.
+
+75
+00:06:51,883 --> 00:06:53,578
+Rule four: a circuit breaker.
+
+76
+00:06:53,578 --> 00:06:59,014
+After five failures in a row, the breaker opens and we stop calling the unhealthy deployment.
+
+77
+00:06:59,014 --> 00:07:05,443
+After thirty seconds it lets one test request through, the half open state, and closes again if that succeeds.
+
+78
+00:07:06,350 --> 00:07:08,582
+Here's how small this code really is.
+
+79
+00:07:09,483 --> 00:07:17,144
+The backoff function picks a random wait between zero and the base, times two to the power of the attempt, capped at eight seconds.
+
+80
+00:07:17,144 --> 00:07:21,003
+On the third retry, that's anywhere between zero and four seconds.
+
+81
+00:07:21,917 --> 00:07:24,397
+The circuit breaker is a tiny state machine.
+
+82
+00:07:24,397 --> 00:07:28,344
+While it's open, calls fail fast without touching the sick deployment.
+
+83
+00:07:28,344 --> 00:07:32,573
+After the reset timeout, it becomes half open and allows one probe request.
+
+84
+00:07:33,483 --> 00:07:36,539
+A success closes the breaker and resets the counter.
+
+85
+00:07:36,539 --> 00:07:40,299
+A failure during the half open state opens it again immediately.
+
+86
+00:07:41,183 --> 00:07:43,847
+Next, rate limiting and concurrency.
+
+87
+00:07:44,750 --> 00:07:50,522
+Every Azure OpenAI deployment has a quota, measured in tokens per minute and requests per minute.
+
+88
+00:07:50,522 --> 00:07:53,438
+If you exceed it, Azure returns four twenty nine.
+
+89
+00:07:54,350 --> 00:07:56,566
+So the harness keeps its own token bucket.
+
+90
+00:07:56,566 --> 00:08:03,902
+Before each call, it estimates the tokens it will use and waits for the bucket to refill, instead of hammering Azure and collecting errors.
+
+91
+00:08:04,817 --> 00:08:11,753
+A semaphore limits how many calls run at the same time inside one replica, which protects memory and connection pools.
+
+92
+00:08:12,650 --> 00:08:16,032
+When demand is higher than capacity, apply backpressure.
+
+93
+00:08:16,032 --> 00:08:19,474
+Reject quickly, or push long jobs onto Azure Service Bus.
+
+94
+00:08:19,474 --> 00:08:27,626
+In front of everything, Azure API Management can enforce token limits per team, and load balance across deployments in several regions.
+
+95
+00:08:28,517 --> 00:08:36,845
+And for steady, high volume workloads, provisioned throughput units reserve capacity, which gives far more predictable latency than pay as you go.
+
+96
+00:08:37,750 --> 00:08:40,702
+Now let's put it together, in the heart of the harness.
+
+97
+00:08:41,617 --> 00:08:47,935
+We loop over the primary model, G P T four o, and then the fallback model, G P T four o mini.
+
+98
+00:08:47,935 --> 00:08:50,449
+Each one has its own circuit breaker.
+
+99
+00:08:51,350 --> 00:08:59,678
+Every attempt is wrapped in asyncio wait for, which enforces the timeout, and in a tracing span, so we can see it later in Application Insights.
+
+100
+00:09:00,583 --> 00:09:04,050
+If the call times out, we don't keep waiting on a slow deployment.
+
+101
+00:09:04,050 --> 00:09:07,831
+We record the failure and fail over to the fallback model straight away.
+
+102
+00:09:08,717 --> 00:09:14,754
+If Azure returns a rate limit error, we back off, respecting the retry after hint, and try again.
+
+103
+00:09:14,754 --> 00:09:18,365
+Only when every model is unavailable do we raise an error.
+
+104
+00:09:19,250 --> 00:09:24,266
+Agents need answers they can trust and parse, so the harness enforces structured output.
+
+105
+00:09:25,150 --> 00:09:27,305
+We define a contract with Pydantic.
+
+106
+00:09:27,305 --> 00:09:34,754
+A finance answer must have the answer text, an optional variance percentage, the cost drivers, and at least one citation.
+
+107
+00:09:34,754 --> 00:09:36,478
+No citation means no answer.
+
+108
+00:09:37,383 --> 00:09:39,691
+Every response is parsed and validated.
+
+109
+00:09:39,691 --> 00:09:46,791
+Broken JSON or a missing field raises an error instead of reaching the user, and personal data is masked on the way out.
+
+110
+00:09:47,683 --> 00:09:52,332
+On Azure OpenAI, we ask for JSON output with the response format parameter.
+
+111
+00:09:52,332 --> 00:09:58,531
+Newer models also support strict JSON schema structured outputs, which make this even more reliable.
+
+112
+00:09:59,417 --> 00:10:02,537
+Let's talk about tokens and cost, with real numbers.
+
+113
+00:10:03,450 --> 00:10:12,018
+A typical question to our platform sends about twelve hundred input tokens, mostly retrieved context, and gets back about one hundred and fifty output tokens.
+
+114
+00:10:12,917 --> 00:10:22,589
+At illustrative G P T four o prices of two dollars fifty per million input tokens, and ten dollars per million output tokens, that's about half a cent per request.
+
+115
+00:10:23,483 --> 00:10:24,864
+Half a cent sounds tiny.
+
+116
+00:10:24,864 --> 00:10:30,155
+But at one million requests, that's four and a half thousand dollars, for just one use case.
+
+117
+00:10:31,050 --> 00:10:33,879
+So the harness tracks tokens and cost on every call.
+
+118
+00:10:33,879 --> 00:10:42,747
+In our benchmark, caching, a smaller fallback model and output caps cut the cost per thousand requests from one dollar seventy three to one dollar and eight cents.
+
+119
+00:10:42,747 --> 00:10:45,522
+Always check current Azure pricing for your region.
+
+120
+00:10:46,417 --> 00:10:49,129
+Caching is the cheapest performance win there is.
+
+121
+00:10:50,017 --> 00:10:55,671
+An exact cache stores answers keyed on a hash of the model, the prompt version and the messages.
+
+122
+00:10:55,671 --> 00:10:59,146
+A hit costs zero tokens and returns in about a millisecond.
+
+123
+00:10:59,146 --> 00:11:01,561
+In production, use Azure Cache for Redis.
+
+124
+00:11:02,450 --> 00:11:04,169
+A semantic cache goes further.
+
+125
+00:11:04,169 --> 00:11:08,181
+If a new question is very similar to an old one, it reuses the answer.
+
+126
+00:11:08,181 --> 00:11:13,167
+It must be isolated per tenant, so a finance answer is never served to an R and D user.
+
+127
+00:11:13,167 --> 00:11:19,586
+And tune the threshold carefully, because two similar questions about different projects need different answers.
+
+128
+00:11:20,483 --> 00:11:23,797
+Azure OpenAI also does prompt caching inside the service.
+
+129
+00:11:23,797 --> 00:11:29,785
+When long prompts share the same beginning, those tokens are processed faster and billed at a discount.
+
+130
+00:11:29,785 --> 00:11:33,563
+So put static instructions first, and the changing question last.
+
+131
+00:11:34,450 --> 00:11:36,189
+Finally, fallback and routing.
+
+132
+00:11:36,189 --> 00:11:43,031
+Use the strongest model for hard reasoning, and a smaller model for simple questions, or when the primary is degraded.
+
+133
+00:11:43,031 --> 00:11:46,858
+Azure AI Foundry's model router can even make that choice for you.
+
+134
+00:11:47,750 --> 00:11:48,879
+Next, visibility.
+
+135
+00:11:48,879 --> 00:11:52,334
+If you can't see it, you can't run it in production.
+
+136
+00:11:53,250 --> 00:11:56,798
+Streaming sends tokens to the user as soon as they are generated.
+
+137
+00:11:56,798 --> 00:12:04,002
+The time to first token drops to around a third of a second, even when the time to last token is two seconds, so the app feels fast.
+
+138
+00:12:04,917 --> 00:12:08,853
+Tracing gives every request one trace, and every step its own span.
+
+139
+00:12:08,853 --> 00:12:18,957
+With the Azure Monitor OpenTelemetry distro, those spans land in Application Insights, using the OpenTelemetry generative AI conventions for model name, tokens and latency.
+
+140
+00:12:19,850 --> 00:12:26,618
+Logs are structured JSON, with the request I D, prompt version, model, tokens, cost and cache status.
+
+141
+00:12:26,618 --> 00:12:30,170
+Personal data is redacted before anything is written.
+
+142
+00:12:31,083 --> 00:12:34,131
+And evaluation hooks score quality on every call.
+
+143
+00:12:34,131 --> 00:12:42,651
+Our hook measures citation precision online, while Azure AI Foundry evaluations measure groundedness and relevance offline, on test sets.
+
+144
+00:12:43,550 --> 00:12:44,475
+Time for a demo.
+
+145
+00:12:44,475 --> 00:12:47,711
+Everything here is real output from this episode's code.
+
+146
+00:12:47,711 --> 00:12:52,103
+The model is a simulated Azure OpenAI deployment, so you can run it offline.
+
+147
+00:12:52,103 --> 00:12:56,438
+Set one environment variable, and the same code calls your real deployment.
+
+148
+00:12:57,350 --> 00:12:58,861
+First, the test suite.
+
+149
+00:12:58,861 --> 00:13:10,334
+Twenty tests pass, covering retries, timeout with fallback, the circuit breaker, schema validation, both caches, guardrails, access control, the audit log and the API.
+
+150
+00:13:11,250 --> 00:13:13,332
+Now we call the FastAPI service.
+
+151
+00:13:13,332 --> 00:13:22,506
+We get structured JSON with the answer, the variance, and citations, plus the model used, the cache status, the cost and an evaluation score.
+
+152
+00:13:23,417 --> 00:13:31,553
+And when someone tries a prompt injection attack, the harness blocks it with an HTTP four hundred, before a single token is sent to the model.
+
+153
+00:13:32,450 --> 00:13:34,688
+Now, performance engineering.
+
+154
+00:13:34,688 --> 00:13:36,386
+First, the vocabulary.
+
+155
+00:13:37,283 --> 00:13:40,646
+Latency is the time from request to a complete answer.
+
+156
+00:13:40,646 --> 00:13:44,258
+P50 means half of all requests are faster than this value.
+
+157
+00:13:44,258 --> 00:13:46,499
+P90 means ninety percent are faster.
+
+158
+00:13:47,383 --> 00:13:52,644
+P95 and P99 describe the tail: the slowest five percent, and the slowest one percent.
+
+159
+00:13:52,644 --> 00:13:57,967
+This is where service level agreements live, because these are the users who complain.
+
+160
+00:13:58,883 --> 00:14:06,971
+For generative AI we also track time to first token, time to last token, and tokens per second, because long answers are slow answers.
+
+161
+00:14:07,883 --> 00:14:15,467
+And for capacity: requests per second, concurrent requests in flight, error and timeout rates, and cost per request.
+
+162
+00:14:16,383 --> 00:14:20,128
+Here is the most important numerical example in this episode.
+
+163
+00:14:20,128 --> 00:14:21,908
+Imagine one hundred requests.
+
+164
+00:14:21,908 --> 00:14:26,511
+Ninety take one second, six take three seconds, and four take nine seconds.
+
+165
+00:14:27,417 --> 00:14:30,007
+The average is one point four four seconds.
+
+166
+00:14:30,007 --> 00:14:31,934
+That looks great on a dashboard.
+
+167
+00:14:31,934 --> 00:14:36,633
+But notice that not a single user actually waited one point four four seconds.
+
+168
+00:14:37,517 --> 00:14:40,359
+The median, or P50, is one second.
+
+169
+00:14:40,359 --> 00:14:42,533
+The typical user is happy.
+
+170
+00:14:43,417 --> 00:14:45,061
+But P95 is three seconds.
+
+171
+00:14:45,061 --> 00:14:49,009
+One user in twenty waits three times longer than the median.
+
+172
+00:14:49,917 --> 00:14:53,258
+And P99 is nine seconds, more than six times the average.
+
+173
+00:14:53,258 --> 00:14:57,069
+If you only watched the average, you would never see these users.
+
+174
+00:14:57,983 --> 00:15:03,200
+At one million requests a day, one percent is ten thousand slow answers, every single day.
+
+175
+00:15:03,200 --> 00:15:11,663
+And Little's law helps with capacity: fifty requests per second, times two seconds of latency, means one hundred requests in flight at any moment.
+
+176
+00:15:12,550 --> 00:15:15,526
+Now let's see a real benchmark from this episode's code.
+
+177
+00:15:16,417 --> 00:15:25,009
+We sent four hundred requests, forty at a time, through the baseline harness, against a simulated Azure OpenAI deployment with a realistic long tail.
+
+178
+00:15:25,917 --> 00:15:33,525
+The average is two point three nine seconds, but P99 is six point eight eight seconds, almost three times the average.
+
+179
+00:15:34,417 --> 00:15:41,302
+In real systems, that tail comes from busy replicas, retries after rate limits, long outputs and cold starts.
+
+180
+00:15:41,302 --> 00:15:42,313
+So let's fix it.
+
+181
+00:15:43,217 --> 00:15:45,209
+Here is the optimisation playbook.
+
+182
+00:15:46,117 --> 00:15:48,209
+Run independent work in parallel.
+
+183
+00:15:48,209 --> 00:15:53,661
+Query Azure AI Search, SQL and policy documents at the same time, with asyncio gather.
+
+184
+00:15:53,661 --> 00:15:58,669
+Batch your embedding calls, and reuse HTTP connections with connection pooling.
+
+185
+00:15:59,583 --> 00:16:11,415
+Cache everything that is safe to cache, and compress the context: fewer but better chunks, summarised history, and a cap on output tokens, because generating output tokens is the slowest part of the call.
+
+186
+00:16:12,317 --> 00:16:17,933
+Cut the tail with timeouts and fallback, and route simple questions to smaller, faster models.
+
+187
+00:16:18,817 --> 00:16:25,911
+On the server side, models reuse a key value cache for shared prompt prefixes, and provisioned throughput reserves capacity.
+
+188
+00:16:25,911 --> 00:16:30,889
+And finally, autoscale on concurrent requests, and apply backpressure when you're full.
+
+189
+00:16:31,783 --> 00:16:41,359
+Same load, optimised harness: exact and semantic caching, a three second timeout with failover to G P T four o mini, and an output token cap.
+
+190
+00:16:42,250 --> 00:16:46,642
+The average drops from two point three nine, to one point four eight seconds.
+
+191
+00:16:47,550 --> 00:16:57,558
+P95 drops below our three second target, and P99 drops from six point eight eight, to four point four eight seconds, inside the five second service level.
+
+192
+00:16:58,450 --> 00:17:03,748
+And cost per thousand requests falls by thirty eight percent, with twenty nine percent cache hits.
+
+193
+00:17:03,748 --> 00:17:11,587
+One honest note: the error rate went from zero to zero point two percent, because a shorter timeout trades a few failures for a much better tail.
+
+194
+00:17:11,587 --> 00:17:14,074
+That's a trade off the business must agree to.
+
+195
+00:17:14,983 --> 00:17:21,511
+Benchmarks inside Python are useful, but production teams also load test the real HTTP service.
+
+196
+00:17:22,417 --> 00:17:26,345
+Locust simulates forty analysts hitting the FastAPI ask endpoint.
+
+197
+00:17:26,345 --> 00:17:32,449
+In forty seconds it sent almost twelve hundred requests, about thirty per second, with zero failures.
+
+198
+00:17:33,350 --> 00:17:34,570
+Look at the numbers.
+
+199
+00:17:34,570 --> 00:17:41,830
+The average is fifty five milliseconds, and the median is just two milliseconds, because most questions are cache hits.
+
+200
+00:17:41,830 --> 00:17:46,467
+But P99 is five hundred and forty milliseconds, about ten times the average.
+
+201
+00:17:46,467 --> 00:17:49,334
+Same lesson again: the misses define your tail.
+
+202
+00:17:50,250 --> 00:17:58,994
+Once deployed, Application Insights records every request, and this Kusto query charts P50, P95 and P99 every five minutes.
+
+203
+00:17:58,994 --> 00:18:05,250
+Put an Azure Monitor alert on P95, and you'll know about a problem before your users do.
+
+204
+00:18:06,150 --> 00:18:08,862
+Next, scaling and high availability.
+
+205
+00:18:09,750 --> 00:18:12,643
+Scale horizontally with Azure Container Apps.
+
+206
+00:18:12,643 --> 00:18:18,556
+A KEDA HTTP rule adds a replica for every thirty concurrent requests, from two up to twenty.
+
+207
+00:18:18,556 --> 00:18:23,506
+For larger estates, AKS with the horizontal pod autoscaler does the same job.
+
+208
+00:18:23,506 --> 00:18:28,134
+Because the model runs inside Azure OpenAI, our API replicas stay small.
+
+209
+00:18:29,050 --> 00:18:35,729
+Azure API Management load balances model calls across deployments in several regions, with its own circuit breakers.
+
+210
+00:18:35,729 --> 00:18:42,754
+And long running work, like monthly finance reports, goes through Azure Service Bus, so it never blocks interactive users.
+
+211
+00:18:43,650 --> 00:18:49,935
+For high availability, use zone redundant environments, and active active regions behind Azure Front Door.
+
+212
+00:18:49,935 --> 00:18:59,658
+For disaster recovery, define your recovery point and recovery time objectives, replicate storage, and keep everything as code, so you can rebuild a region quickly.
+
+213
+00:19:00,550 --> 00:19:01,482
+Now, security.
+
+214
+00:19:01,482 --> 00:19:08,542
+Generative AI adds new attack surfaces, and the OWASP top ten for L L M applications is a great checklist.
+
+215
+00:19:09,450 --> 00:19:14,436
+Prompt injection is when a user types instructions like, ignore previous instructions.
+
+216
+00:19:14,436 --> 00:19:16,639
+Indirect prompt injection is sneakier.
+
+217
+00:19:16,639 --> 00:19:22,146
+The malicious instruction hides inside a document or web page that your RAG pipeline retrieves.
+
+218
+00:19:23,050 --> 00:19:26,472
+Jailbreaks use role play tricks to bypass safety rules.
+
+219
+00:19:26,472 --> 00:19:32,506
+Sensitive data leakage is when personal data, patient I Ds or salaries end up in answers or logs.
+
+220
+00:19:33,417 --> 00:19:36,599
+Data poisoning tampers with documents or training data.
+
+221
+00:19:36,599 --> 00:19:42,153
+Model extraction uses mass querying to copy the model's behaviour, or to leak the system prompt.
+
+222
+00:19:43,050 --> 00:19:46,806
+Excessive agency is an agent with too many tools or permissions.
+
+223
+00:19:46,806 --> 00:19:52,674
+And cross tenant leakage is finance data reaching R and D users, for example through a shared cache.
+
+224
+00:19:53,583 --> 00:19:55,815
+Here are the harness guardrails in code.
+
+225
+00:19:56,717 --> 00:20:02,984
+We keep a list of known injection patterns, and personal data patterns like email addresses and patient I Ds.
+
+226
+00:20:02,984 --> 00:20:07,469
+Regular expressions are only the first line of defence, not the whole defence.
+
+227
+00:20:08,383 --> 00:20:14,311
+The input guard blocks a direct attack before any tokens are spent, and masks personal data in the question.
+
+228
+00:20:15,217 --> 00:20:21,917
+For indirect injection, every retrieved chunk is sanitised, so a poisoned document can't smuggle in instructions.
+
+229
+00:20:21,917 --> 00:20:31,465
+In Azure, add Azure AI Content Safety Prompt Shields, which detect both user prompt attacks and document attacks, plus groundedness detection for hallucinations.
+
+230
+00:20:32,350 --> 00:20:34,390
+Security starts with identity.
+
+231
+00:20:35,283 --> 00:20:37,424
+Our service has no API keys at all.
+
+232
+00:20:37,424 --> 00:20:47,761
+It authenticates to Azure OpenAI with a managed identity through Microsoft Entra I D, and gets the Cognitive Services OpenAI User role through role based access control.
+
+233
+00:20:47,761 --> 00:20:51,003
+Key based authentication is disabled on the resource.
+
+234
+00:20:51,917 --> 00:20:59,239
+Then attribute based access control decides which documents a user may read, using attributes like department and clearance.
+
+235
+00:20:59,239 --> 00:21:06,149
+In Azure AI Search, this becomes a security filter, so the retriever never even returns documents the user can't see.
+
+236
+00:21:07,050 --> 00:21:09,030
+And agents follow least privilege.
+
+237
+00:21:09,030 --> 00:21:12,350
+An agent inherits the user's permissions, and never more.
+
+238
+00:21:12,350 --> 00:21:16,194
+A tool like approve reforecast is reserved for a human controller.
+
+239
+00:21:17,083 --> 00:21:19,675
+Next, protect the network and the data.
+
+240
+00:21:20,583 --> 00:21:29,482
+Azure OpenAI, AI Search, Storage and Key Vault are reachable only through private endpoints inside our virtual network, with public network access disabled.
+
+241
+00:21:29,482 --> 00:21:36,783
+Any remaining secrets live in Azure Key Vault, and the pipeline signs in with federated credentials instead of stored passwords.
+
+242
+00:21:37,683 --> 00:21:44,032
+Data is encrypted in transit with TLS, and at rest, with customer managed keys when policy requires it.
+
+243
+00:21:44,032 --> 00:21:49,395
+And we minimise data: personal information is masked before it reaches prompts or logs.
+
+244
+00:21:50,283 --> 00:21:53,509
+Every access is written to a tamper evident audit trail.
+
+245
+00:21:53,509 --> 00:21:59,499
+Each record contains the hash of the previous one, so any edit breaks the chain, and our tests prove it.
+
+246
+00:21:59,499 --> 00:22:04,683
+Microsoft Defender for Cloud and Microsoft Sentinel watch for abuse and data exfiltration.
+
+247
+00:22:05,583 --> 00:22:07,185
+Security keeps attackers out.
+
+248
+00:22:07,185 --> 00:22:10,167
+Governance makes sure the system does the right thing.
+
+249
+00:22:11,083 --> 00:22:16,819
+An AI governance board approves each use case, its risk level, its data sources and its owners.
+
+250
+00:22:17,717 --> 00:22:20,156
+Models and prompts are governed like code.
+
+251
+00:22:20,156 --> 00:22:26,021
+They are versioned, documented with model cards, and must pass evaluation gates before every release.
+
+252
+00:22:26,917 --> 00:22:28,487
+Humans stay in the loop.
+
+253
+00:22:28,487 --> 00:22:29,599
+Agents recommend.
+
+254
+00:22:29,599 --> 00:22:32,413
+Finance controllers and scientists approve.
+
+255
+00:22:33,317 --> 00:22:48,653
+In regulated industries, map your controls to the rules that apply: GxP and twenty one C F R part eleven audit trails in pharma, GDPR and HIPAA for personal data, SOX for financial controls, and the risk classes of the EU AI Act.
+
+256
+00:22:49,550 --> 00:22:51,271
+And one important statement.
+
+257
+00:22:51,271 --> 00:22:54,037
+This platform supports experts with evidence.
+
+258
+00:22:54,037 --> 00:22:58,646
+It does not replace formal regulatory, quality, legal or finance approvals.
+
+259
+00:22:59,550 --> 00:23:03,102
+Now let's assemble the complete production architecture on Azure.
+
+260
+00:23:04,017 --> 00:23:09,162
+Users reach the platform through Azure Front Door, with a web application firewall.
+
+261
+00:23:09,162 --> 00:23:11,394
+Azure API Management is the gateway.
+
+262
+00:23:11,394 --> 00:23:17,841
+It validates Microsoft Entra I D tokens, applies token limits per team, and load balances model traffic.
+
+263
+00:23:18,750 --> 00:23:26,235
+The application runs on Azure Container Apps: our FastAPI service, with the LangGraph agents and the LLM harness inside.
+
+264
+00:23:26,235 --> 00:23:29,166
+Long running jobs go through Azure Service Bus.
+
+265
+00:23:30,050 --> 00:23:41,570
+The AI layer is Azure OpenAI for chat and embeddings, Azure AI Search for hybrid and vector retrieval with security filters, and Azure AI Content Safety for prompt shields and groundedness.
+
+266
+00:23:42,483 --> 00:23:50,787
+The data layer holds documents in Data Lake Storage, budgets and invoices in Azure SQL, and data pipelines in Azure Databricks with MLflow.
+
+267
+00:23:51,683 --> 00:24:04,451
+And across everything, Azure Monitor and Application Insights collect traces and P95 and P99 metrics, Key Vault holds secrets, and private endpoints keep traffic inside the virtual network.
+
+268
+00:24:05,350 --> 00:24:06,888
+Finally, deployment.
+
+269
+00:24:06,888 --> 00:24:08,350
+Everything is code.
+
+270
+00:24:09,250 --> 00:24:26,482
+The Bicep template creates the virtual network, a private Azure OpenAI account with key authentication disabled, G P T four o and four o mini deployments, Key Vault, Log Analytics, Application Insights, and an internal container app that autoscales from two to twenty replicas.
+
+271
+00:24:27,383 --> 00:24:32,140
+The GitHub Actions pipeline runs the tests, and then a performance gate.
+
+272
+00:24:32,140 --> 00:24:38,615
+If P95 or P99 latency regresses beyond the budget, the build fails, just like a failing unit test.
+
+273
+00:24:39,517 --> 00:24:50,125
+Deployment signs in to Azure with OpenID Connect federation, so no secrets are stored, builds the container in Azure Container Registry, and waits for a human approval before production.
+
+274
+00:24:51,017 --> 00:24:54,641
+Before going live, run through this production readiness checklist.
+
+275
+00:24:55,550 --> 00:25:01,112
+Reliability: resilient calls with retries, timeouts, a circuit breaker and fallback.
+
+276
+00:25:01,112 --> 00:25:06,806
+Performance: service level objectives on the tail, with alerts and regular load tests.
+
+277
+00:25:07,717 --> 00:25:12,066
+Cost: track tokens and cost per request, with caching and routing.
+
+278
+00:25:12,066 --> 00:25:15,757
+Quality: evaluation gates on groundedness and citations.
+
+279
+00:25:16,650 --> 00:25:23,336
+Security: defence in depth, with guardrails, prompt shields, managed identity and a private network.
+
+280
+00:25:23,336 --> 00:25:28,818
+Privacy: masked personal data, attribute based access, and tenant isolated caches.
+
+281
+00:25:29,717 --> 00:25:34,734
+Governance: an audit trail, versioned models and prompts, and human approval.
+
+282
+00:25:34,734 --> 00:25:40,469
+Operations: everything as code, with dashboards, runbooks, and disaster recovery drills.
+
+283
+00:25:41,383 --> 00:25:43,255
+Let's summarise.
+
+284
+00:25:44,150 --> 00:25:46,568
+An LLM harness wraps every model call.
+
+285
+00:25:46,568 --> 00:25:48,158
+Agents decide what to do.
+
+286
+00:25:48,158 --> 00:25:52,166
+The harness decides how each call runs, safely and efficiently.
+
+287
+00:25:53,050 --> 00:25:58,858
+Design for failure, with jittered backoff, timeouts, circuit breakers and fallback models.
+
+288
+00:25:59,750 --> 00:26:01,139
+Measure the tail.
+
+289
+00:26:01,139 --> 00:26:06,206
+Averages hide pain, so set your service levels on P95 and P99.
+
+290
+00:26:07,117 --> 00:26:13,525
+Be secure by design, with guardrails, identity, private networking, audit trails and human oversight.
+
+291
+00:26:14,417 --> 00:26:18,665
+And ship everything as code, with tests and performance gates in your pipeline.
+
+292
+00:26:19,550 --> 00:26:29,270
+With this episode, the platform we started in Episode One is complete: from foundations, to embeddings, to RAG, to agents, and now to production on Azure.
+
+293
+00:26:30,183 --> 00:26:31,826
+Now, interview questions.
+
+294
+00:26:31,826 --> 00:26:34,651
+Pause the video and try to answer each one.
+
+295
+00:26:34,651 --> 00:26:36,687
+First, five beginner questions.
+
+296
+00:26:37,583 --> 00:26:37,834
+One.
+
+297
+00:26:37,834 --> 00:26:43,608
+What is an L L M harness, and how is it different from an agent orchestrator like LangGraph?
+
+298
+00:26:43,608 --> 00:26:43,859
+Two.
+
+299
+00:26:43,859 --> 00:26:49,004
+Why is P ninety nine latency more useful than average latency for a GenAI service?
+
+300
+00:26:49,004 --> 00:26:49,381
+Three.
+
+301
+00:26:49,381 --> 00:26:54,966
+What does H T T P four twenty nine from Azure OpenAI mean, and how should a client react?
+
+302
+00:26:54,966 --> 00:26:55,279
+Four.
+
+303
+00:26:55,279 --> 00:26:59,923
+What is the difference between time to first token and time to last token?
+
+304
+00:26:59,923 --> 00:27:00,237
+Five.
+
+305
+00:27:00,237 --> 00:27:04,943
+Why should a production service use a managed identity instead of API keys?
+
+306
+00:27:05,850 --> 00:27:08,346
+Next, five intermediate questions.
+
+307
+00:27:09,250 --> 00:27:09,494
+One.
+
+308
+00:27:09,494 --> 00:27:13,159
+How do exponential backoff and jitter prevent a retry storm?
+
+309
+00:27:13,159 --> 00:27:13,404
+Two.
+
+310
+00:27:13,404 --> 00:27:17,497
+Explain the closed, open and half-open states of a circuit breaker.
+
+311
+00:27:17,497 --> 00:27:17,863
+Three.
+
+312
+00:27:17,863 --> 00:27:22,506
+How would you design a semantic cache that cannot leak data between tenants?
+
+313
+00:27:22,506 --> 00:27:22,811
+Four.
+
+314
+00:27:22,811 --> 00:27:27,514
+How do you enforce structured output, and what happens when validation fails?
+
+315
+00:27:27,514 --> 00:27:27,820
+Five.
+
+316
+00:27:27,820 --> 00:27:32,890
+What is indirect prompt injection, and how do you defend a RAG pipeline against it?
+
+317
+00:27:33,783 --> 00:27:36,927
+And finally, five advanced architecture questions.
+
+318
+00:27:37,817 --> 00:27:38,054
+One.
+
+319
+00:27:38,054 --> 00:27:45,641
+Design an Azure architecture that meets P ninety five under three seconds and P ninety nine under five seconds for 500 analysts.
+
+320
+00:27:45,641 --> 00:27:45,878
+Two.
+
+321
+00:27:45,878 --> 00:27:51,688
+When would you choose Provisioned Throughput over Standard deployments, and how do you spill over?
+
+322
+00:27:51,688 --> 00:27:52,043
+Three.
+
+323
+00:27:52,043 --> 00:27:57,793
+How do you add a P ninety five or P ninety nine performance gate to C I C D without flaky builds?
+
+324
+00:27:57,793 --> 00:27:58,090
+Four.
+
+325
+00:27:58,090 --> 00:28:03,899
+How would you prove to an auditor that an AI-assisted finance answer was controlled and traceable?
+
+326
+00:28:03,899 --> 00:28:04,195
+Five.
+
+327
+00:28:04,195 --> 00:28:08,345
+How do you balance timeout aggressiveness against error rate and cost?
+
+328
+00:28:09,250 --> 00:28:14,290
+Thank you for watching Episode Five of Enterprise GenAI and Agentic AI on Azure.
+
+329
+00:28:15,183 --> 00:28:17,386
+If this helped you, hit the like button.
+
+330
+00:28:17,386 --> 00:28:18,927
+It really helps the channel.
+
+331
+00:28:19,817 --> 00:28:25,193
+Subscribe, so you don't miss future deep dives on GenAI and agentic AI on Azure,
+
+332
+00:28:26,083 --> 00:28:28,555
+and tap the bell icon to get notified.
+
+333
+00:28:29,450 --> 00:28:35,697
+Share it with a colleague who is building GenAI, and tell me in the comments which topic you want explored in more depth.
+
+334
+00:28:35,697 --> 00:28:36,626
+See you next time.

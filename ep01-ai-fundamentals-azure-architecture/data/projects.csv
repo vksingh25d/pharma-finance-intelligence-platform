@@ -1,0 +1,17 @@
+project_id,project_name,therapeutic_area,phase,department,cost_centre,annual_budget_musd
+PRJ-1001,Project Alpha,Oncology,Phase II,Discovery Biology,CC-4795,49.1
+PRJ-1002,Project Beta,Respiratory,Phase I,Discovery Biology,CC-4726,11.9
+PRJ-1003,Project Gamma,Respiratory,Phase I,Translational Medicine,CC-4784,25.7
+PRJ-1004,Project Delta,Oncology,Phase I,Regulatory Affairs,CC-4504,17.4
+PRJ-1005,Project Epsilon,Respiratory,Discovery,Regulatory Affairs,CC-4678,6.9
+PRJ-1006,Project Zeta,Neuroscience,Phase I,Clinical Operations,CC-4304,21.1
+PRJ-1007,Project Eta,Oncology,Phase III,Regulatory Affairs,CC-4844,187.4
+PRJ-1008,Project Theta,Vaccines,Discovery,Translational Medicine,CC-4418,7.8
+PRJ-1009,Project Iota,Respiratory,Phase I,Translational Medicine,CC-4799,13.9
+PRJ-1010,Project Kappa,Neuroscience,Preclinical,Clinical Operations,CC-4139,6.5
+PRJ-1011,Project Lambda,Vaccines,Phase II,Regulatory Affairs,CC-4769,78.2
+PRJ-1012,Project Omicron,Immunology,Phase I,Regulatory Affairs,CC-4433,19.4
+PRJ-1013,Project Sigma,Oncology,Phase II,Clinical Operations,CC-4216,51.2
+PRJ-1014,Project Tau,Immunology,Preclinical,Translational Medicine,CC-4702,9.4
+PRJ-1015,Project Phi,Respiratory,Discovery,Translational Medicine,CC-4729,3.9
+PRJ-1016,Project Omega,Respiratory,Phase II,Clinical Operations,CC-4823,46.3

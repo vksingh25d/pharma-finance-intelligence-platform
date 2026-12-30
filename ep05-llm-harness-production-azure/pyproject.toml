@@ -1,0 +1,14 @@
+[project]
+name = "pharmafin-harness"
+version = "5.0.0"
+description = "Episode 5: reusable LLM harness, performance, security and Azure deployment for the Contoso Pharma R&D + Finance platform"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.6", "pyyaml>=6", "fastapi>=0.110", "uvicorn>=0.29", "tiktoken>=0.7"]
+
+[project.optional-dependencies]
+azure = ["openai>=1.40", "azure-identity>=1.17", "azure-monitor-opentelemetry>=1.6"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "httpx>=0.27", "locust>=2.29", "matplotlib>=3.8"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

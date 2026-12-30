@@ -1,0 +1,24 @@
+[1/4] Loaded 6 documents
+      clinical_study_synopsis_cs_alx_201.docx   R&D        271 tokens
+      finance_policy_fp_07.md                   Finance    203 tokens
+      lab_report_lr_2026_118.md                 R&D        268 tokens
+      project_alpha_research_report.pdf         R&D        527 tokens
+      rd_budget_fy2026.xlsx                     Finance    465 tokens
+      regulatory_guideline_rg_12.txt            R&D        143 tokens
+[2/4] Created 29 structure-aware chunks
+[3/4] Embedded 29 chunks -> 384 dimensions
+[4/4] Built local vector index (set AZURE_* variables to use Azure AI Search)
+
+Q: What was the month 6 assay for batch B-102?
+   -> lab_report_lr_2026_118.md [hybrid RRF] score=0.0325
+   ## Potency Results | Batch | Month 0 assay (%) | Month 3 assay (%) | Month 6 assay (%) | Impurity B 
+
+Q: Who approves a 100,000 GBP purchase order?
+   -> finance_policy_fp_07.md [hybrid RRF] score=0.0328
+   Contoso Pharma Finance Policy FP-07: R&D Spend Approval and Budget Control > Approval Limits - Purch
+
+Q: How much did Project Alpha actually spend?
+   -> rd_budget_fy2026.xlsx [hybrid RRF + filter {'domain': 'Finance'}] score=0.0325
+   ## Sheet: BudgetVsActual | Project | CostCentre | TherapyArea | BudgetGBP | ActualGBP | MainVendor |
+
+Done in 6.0s - chunks written to outputs/chunks.jsonl
